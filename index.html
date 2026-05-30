@@ -212,6 +212,21 @@
     /* RESET BTN */
     .reset-btn{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);color:var(--red);font-size:0.72rem;font-weight:700;padding:7px 14px;border-radius:8px;cursor:pointer;font-family:inherit;transition:all 0.15s}
     .reset-btn:active{background:rgba(239,68,68,0.25)}
+    /* DAILY PLAN */
+    .day-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px}
+    .day-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .day-title{font-size:0.85rem;font-weight:700;display:flex;align-items:center;gap:6px}
+    .day-date{font-size:0.65rem;color:var(--muted);background:rgba(255,255,255,0.06);padding:3px 8px;border-radius:12px}
+    .task-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);cursor:pointer;user-select:none}
+    .task-item:last-child{border-bottom:none;padding-bottom:0}
+    .task-checkbox{width:20px;height:20px;border-radius:6px;border:2px solid var(--muted);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+    .task-item.done .task-checkbox{background:var(--green);border-color:var(--green)}
+    .task-checkbox::after{content:'✓';color:#fff;font-size:0.8rem;font-weight:900;opacity:0;transition:opacity 0.2s}
+    .task-item.done .task-checkbox::after{opacity:1}
+    .task-text{font-size:0.75rem;color:var(--text);line-height:1.4;transition:color 0.2s}
+    .task-item.done .task-text{color:var(--muted);text-decoration:line-through}
+    .day-prog-bar{height:4px;background:rgba(255,255,255,0.06);border-radius:10px;margin-top:10px;overflow:hidden}
+    .day-prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--pink));width:0%;transition:width 0.4s}
   </style>
 </head>
 <body>
@@ -541,12 +556,11 @@
   <div class="str-card"><span style="font-size:1.5rem">3️⃣</span><div><h3>Reasoning — Draw Everything</h3><p>Always sketch diagrams. Use fixed clues first, eliminate options.</p></div></div>
   <div class="str-card"><span style="font-size:1.5rem">⏱️</span><div><h3>72 seconds per question</h3><p>120 min ÷ 100 Qs. Stuck for 90 sec? Mark best guess, move on!</p></div></div>
   <div class="str-card"><span style="font-size:1.5rem">🎯</span><div><h3>Eliminate to Score</h3><p>Remove 2 clearly wrong options → 50% chance. Always guess!</p></div></div>
-  <div class="section-title" style="margin-top:4px"><span>📅</span> 15-Day Plan</div>
-  <div class="str-card"><span style="font-size:1.5rem">📅</span><div><h3>Day 1–3: Computer Awareness</h3><p>OS, Memory, I/O, Binary, Number systems, Software pipeline. 20 MCQs/day.</p></div></div>
-  <div class="str-card"><span style="font-size:1.5rem">📅</span><div><h3>Day 4–6: English Language</h3><p>Books, Grammar, Passive voice, Synonyms/Antonyms, Phrasal verbs.</p></div></div>
-  <div class="str-card"><span style="font-size:1.5rem">📅</span><div><h3>Day 7–9: Quantitative</h3><p>SI/CI, Profit-Loss, Speed, Pipes, Probability. 10 sums/day with formulas.</p></div></div>
-  <div class="str-card"><span style="font-size:1.5rem">📅</span><div><h3>Day 10–12: Reasoning</h3><p>Series, Blood relations, Directions, Clocks, Puzzles. Draw always.</p></div></div>
-  <div class="str-card"><span style="font-size:1.5rem">📅</span><div><h3>Day 13–15: Mock + Weak Areas</h3><p>Full mock tests. Use "Weak Areas" filter to target your mistakes. Final revision.</p></div></div>
+  <div class="section-title" style="margin-top:4px;display:flex;justify-content:space-between;width:100%">
+    <div style="display:flex;align-items:center;gap:8px"><span>📅</span> Daily Study Tasks</div>
+    <span style="font-size:0.7rem;color:var(--muted);font-weight:normal" id="overall-plan-prog">0% Done</span>
+  </div>
+  <div id="daily-plan-list"></div>
 </div>
 </main>
 
@@ -590,7 +604,7 @@ const DB = {
     return {a,c};
   },
   reset(){
-    ['qdata','tstats','sessions','streak','fcdata'].forEach(k=>localStorage.removeItem(this.KEY+k));
+    ['qdata','tstats','sessions','streak','fcdata','planprog'].forEach(k=>localStorage.removeItem(this.KEY+k));
   }
 };
 
@@ -1198,10 +1212,73 @@ function showNote(id,btn){
 }
 
 // ═══════════════════════════════════════════════════
+// DAILY PLAN
+// ═══════════════════════════════════════════════════
+const DAILY_TASKS = [
+  { day:1, d:'May 31', t:'Computer Basics', items:['Read Computer Notes (Memory & OS)','Practice 10 Computer MCQs'] },
+  { day:2, d:'Jun 01', t:'English Fundamentals', items:['Read English Notes (Books & Authors)','Practice 15 English MCQs'] },
+  { day:3, d:'Jun 02', t:'Reasoning Basics', items:['Read Reasoning Notes (Blood Rel. & Coding)','Practice 15 Reasoning MCQs'] },
+  { day:4, d:'Jun 03', t:'Quant - Percentages & Profit', items:['Read Quant Notes (Interest & %)', 'Practice 10 Quant MCQs'] },
+  { day:5, d:'Jun 04', t:'GK & Revision', items:['Read GK Notes (History & Science)', 'Review 20 Flashcards'] },
+  { day:6, d:'Jun 05', t:'Computer Hardware & Software', items:['Practice 15 Computer MCQs', 'Review 10 Flashcards'] },
+  { day:7, d:'Jun 06', t:'English Grammar', items:['Read English Notes (Grammar Rules)', 'Practice 15 English MCQs'] },
+  { day:8, d:'Jun 07', t:'Reasoning - Puzzles & Clocks', items:['Read Reasoning Notes (Directions & Clocks)', 'Practice 15 Reasoning MCQs'] },
+  { day:9, d:'Jun 08', t:'Quant - Time, Speed & Work', items:['Read Quant Notes (Time & Work)', 'Practice 10 Quant MCQs'] },
+  { day:10, d:'Jun 09', t:'GK Current Affairs & Awards', items:['Read GK Notes (Awards & Environment)', 'Practice 10 GK MCQs'] },
+  { day:11, d:'Jun 10', t:'Full Revision 1', items:['Review 30 Flashcards', 'Practice 20 Mixed MCQs'] },
+  { day:12, d:'Jun 11', t:'Full Revision 2', items:['Practice 20 Mixed MCQs', 'Check ⚠️ Weak Areas in Dashboard'] },
+  { day:13, d:'Jun 12', t:'Mock Test Practice', items:['Practice 30 Mixed MCQs', 'Review all Formulas'] },
+  { day:14, d:'Jun 13', t:'Exam Eve', items:['Light Review of Notes', 'Rest well & Prepare admit card!'] }
+];
+
+function renderDailyPlan(){
+  const list = document.getElementById('daily-plan-list');
+  if(!list) return;
+  const pData = DB.load('planprog', {});
+  let totalT=0, doneT=0;
+  
+  list.innerHTML = DAILY_TASKS.map((d, dIdx) => {
+    let dDone=0;
+    const itemsHtml = d.items.map((item, iIdx) => {
+      totalT++;
+      const key = dIdx+'_'+iIdx;
+      const isDone = !!pData[key];
+      if(isDone) { doneT++; dDone++; }
+      return '<div class="task-item '+(isDone?'done':'')+'" onclick="toggleTask('+dIdx+','+iIdx+',this)">'+
+        '<div class="task-checkbox"></div>'+
+        '<div class="task-text">'+item+'</div>'+
+      '</div>';
+    }).join('');
+    const dPct = Math.round(dDone/d.items.length * 100);
+    return '<div class="day-card">'+
+      '<div class="day-header">'+
+        '<div class="day-title">Day '+d.day+': '+d.t+'</div>'+
+        '<div class="day-date">'+d.d+'</div>'+
+      '</div>'+
+      '<div>'+itemsHtml+'</div>'+
+      '<div class="day-prog-bar"><div class="day-prog-fill" style="width:'+dPct+'%"></div></div>'+
+    '</div>';
+  }).join('');
+  
+  const overall = totalT>0 ? Math.round(doneT/totalT*100) : 0;
+  const op = document.getElementById('overall-plan-prog');
+  if(op) op.textContent = overall+'% Done ('+doneT+'/'+totalT+')';
+}
+
+function toggleTask(dIdx, iIdx, el){
+  const pData = DB.load('planprog', {});
+  const key = dIdx+'_'+iIdx;
+  if(pData[key]){ delete pData[key]; } else { pData[key] = true; }
+  DB.save('planprog', pData);
+  renderDailyPlan();
+}
+
+// ═══════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════
 refreshDashboard();
 renderFlashcard();
+renderDailyPlan();
 tick();
 </script>
 </body>
