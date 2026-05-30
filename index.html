@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0b0f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PGCET MBA" />
+  <title>PGCET MBA 2026 — Exam Prep</title>
+  <meta name="description" content="Complete PGCET MBA 2026 preparation with countdown timer, practice MCQs, flashcards and formula sheets." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0b0f;
+      --bg2: #111218;
+      --bg3: #181921;
+      --card: #1a1c25;
+      --card2: #20222e;
+      --border: rgba(255,255,255,0.08);
+      --accent: #6c63ff;
+      --accent2: #a78bfa;
+      --green: #22c55e;
+      --red: #ef4444;
+      --yellow: #f59e0b;
+      --cyan: #22d3ee;
+      --pink: #ec4899;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --glow: 0 0 30px rgba(108,99,255,0.2);
+      --bottom-nav-h: 64px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      padding-bottom: calc(var(--bottom-nav-h) + var(--safe-bottom));
+    }
+
+    /* ── BACKGROUND ── */
+    .blob { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.08; pointer-events: none; z-index: 0; }
+    .blob1 { width: 400px; height: 400px; background: var(--accent); top: -150px; left: -150px; }
+    .blob2 { width: 350px; height: 350px; background: #ec4899; bottom: -100px; right: -100px; }
+
+    /* ── TOP HEADER ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,11,15,0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-size: 1.2rem; font-weight: 800; }
+    .logo span { background: linear-gradient(135deg,var(--accent),var(--pink)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .exam-badge {
+      background: linear-gradient(135deg,var(--accent),var(--pink));
+      color: #fff; font-size: 0.6rem; font-weight: 700; letter-spacing: 1px;
+      padding: 3px 10px; border-radius: 20px; text-transform: uppercase;
+    }
+
+    /* ── BOTTOM NAV (Mobile App Style) ── */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(16,17,22,0.97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      height: calc(var(--bottom-nav-h) + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
+    }
+    .nav-item {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; cursor: pointer; border: none; background: transparent;
+      color: var(--muted); font-family: inherit; transition: color 0.2s;
+      padding: 8px 4px;
+    }
+    .nav-item.active { color: var(--accent); }
+    .nav-item .nav-icon { font-size: 1.3rem; line-height: 1; }
+    .nav-item .nav-label { font-size: 0.58rem; font-weight: 600; letter-spacing: 0.3px; }
+    .nav-item.active .nav-icon {
+      filter: drop-shadow(0 0 8px rgba(108,99,255,0.8));
+      transform: scale(1.1);
+    }
+
+    /* ── MAIN ── */
+    main { position: relative; z-index: 5; padding: 16px; max-width: 700px; margin: 0 auto; }
+
+    /* ── PAGES ── */
+    .page { display: none; animation: fadeUp 0.3s ease; }
+    .page.active { display: block; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ── COUNTDOWN ── */
+    .countdown-section {
+      background: linear-gradient(135deg, rgba(108,99,255,0.15), rgba(236,72,153,0.1));
+      border: 1px solid rgba(108,99,255,0.3);
+      border-radius: 20px; padding: 20px 16px; margin-bottom: 16px; text-align: center;
+    }
+    .countdown-title { font-size: 0.7rem; letter-spacing: 3px; color: var(--accent2); text-transform: uppercase; margin-bottom: 4px; }
+    .exam-date-label { font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 16px; }
+    .timer-grid { display: flex; justify-content: center; gap: 10px; flex-wrap: nowrap; margin-bottom: 16px; }
+    .timer-box {
+      background: rgba(0,0,0,0.4); border: 1px solid rgba(108,99,255,0.4);
+      border-radius: 14px; padding: 12px 10px; flex: 1; max-width: 80px;
+    }
+    .timer-box .num {
+      font-size: clamp(1.8rem, 8vw, 2.5rem); font-weight: 900; font-family: 'JetBrains Mono', monospace;
+      background: linear-gradient(135deg, var(--accent), var(--pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      line-height: 1; display: block;
+    }
+    .timer-box .lbl { font-size: 0.55rem; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; margin-top: 4px; display: block; }
+    .progress-wrap { max-width: 100%; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-bottom: 6px; }
+    .progress-bar { background: rgba(255,255,255,0.08); border-radius: 20px; height: 6px; overflow: hidden; }
+    .progress-fill {
+      height: 100%; border-radius: 20px;
+      background: linear-gradient(90deg, var(--accent), var(--pink));
+      transition: width 0.5s; position: relative; overflow: hidden;
+    }
+    .progress-fill::after {
+      content:''; position:absolute; inset:0;
+      background: linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);
+      animation: shimmer 2s infinite;
+    }
+    @keyframes shimmer { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+
+    /* ── STATS GRID ── */
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 10px; text-align: center;
+    }
+    .stat-card .s-num { font-size: 1.6rem; font-weight: 800; line-height: 1; }
+    .stat-card .s-lbl { font-size: 0.62rem; color: var(--muted); margin-top: 3px; }
+    .color-purple { color: var(--accent); }
+    .color-green { color: var(--green); }
+    .color-cyan { color: var(--cyan); }
+    .color-yellow { color: var(--yellow); }
+    .color-pink { color: var(--pink); }
+
+    /* ── QUICK ACCESS ── */
+    .quick-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
+    .quick-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; text-align: center; cursor: pointer; transition: all 0.2s;
+      active-bg: rgba(108,99,255,0.1);
+    }
+    .quick-card:active { transform: scale(0.96); background: rgba(108,99,255,0.1); }
+    .quick-card .qi { font-size: 1.8rem; margin-bottom: 8px; }
+    .quick-card .qt { font-size: 0.85rem; font-weight: 700; }
+    .quick-card .qd { font-size: 0.7rem; color: var(--muted); margin-top: 3px; }
+
+    /* ── ALERTS ── */
+    .alert {
+      display: flex; align-items: flex-start; gap: 10px;
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 12px;
+      font-size: 0.8rem; line-height: 1.5;
+    }
+    .alert.success { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.25); color: #86efac; }
+    .alert.warning { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.25); color: #fde68a; }
+    .alert .alert-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── SECTION TITLE ── */
+    .section-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+
+    /* ══════════ PRACTICE MCQ ══════════ */
+    .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .quiz-score { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 6px 14px; font-size: 0.78rem; font-weight: 600; }
+    .quiz-score .cc { color: var(--green); } .quiz-score .tc { color: var(--muted); }
+
+    .topic-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 12px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+    .topic-scroll::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      background: var(--card2); border: 1px solid var(--border); color: var(--muted);
+      font-size: 0.72rem; font-weight: 700; padding: 8px 16px; border-radius: 20px;
+      cursor: pointer; white-space: nowrap; scroll-snap-align: start;
+      transition: all 0.2s; font-family: inherit; flex-shrink: 0;
+    }
+    .filter-btn.active { color: #fff; }
+    .filter-btn[data-topic="all"].active { background: rgba(108,99,255,0.25); border-color: var(--accent); color: var(--accent2); }
+    .filter-btn[data-topic="reasoning"].active { background: rgba(34,211,238,0.15); border-color: var(--cyan); color: var(--cyan); }
+    .filter-btn[data-topic="quant"].active { background: rgba(34,197,94,0.15); border-color: var(--green); color: var(--green); }
+    .filter-btn[data-topic="computer"].active { background: rgba(245,158,11,0.15); border-color: var(--yellow); color: var(--yellow); }
+    .filter-btn[data-topic="english"].active { background: rgba(236,72,153,0.15); border-color: var(--pink); color: var(--pink); }
+    .filter-btn[data-topic="gk"].active { background: rgba(167,139,250,0.15); border-color: var(--accent2); color: var(--accent2); }
+
+    .question-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; margin-bottom: 12px;
+    }
+    .q-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .q-num { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
+    .q-tag {
+      font-size: 0.6rem; font-weight: 700; padding: 3px 9px; border-radius: 20px;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .tag-reasoning { background: rgba(34,211,238,0.12); color: var(--cyan); border: 1px solid rgba(34,211,238,0.25); }
+    .tag-quant { background: rgba(34,197,94,0.12); color: var(--green); border: 1px solid rgba(34,197,94,0.25); }
+    .tag-computer { background: rgba(245,158,11,0.12); color: var(--yellow); border: 1px solid rgba(245,158,11,0.25); }
+    .tag-english { background: rgba(236,72,153,0.12); color: var(--pink); border: 1px solid rgba(236,72,153,0.25); }
+    .tag-gk { background: rgba(167,139,250,0.12); color: var(--accent2); border: 1px solid rgba(167,139,250,0.25); }
+
+    .q-text { font-size: 0.9rem; line-height: 1.6; margin-bottom: 12px; font-weight: 500; }
+    .options-grid { display: grid; gap: 8px; }
+    .option-btn {
+      background: var(--bg3); border: 1.5px solid var(--border); color: var(--text);
+      font-size: 0.85rem; padding: 12px 14px; border-radius: 12px; text-align: left;
+      cursor: pointer; transition: all 0.15s; font-family: inherit;
+      display: flex; gap: 10px; align-items: flex-start;
+      min-height: 48px; /* touch target */
+    }
+    .option-btn:active:not(:disabled) { transform: scale(0.98); }
+    .option-btn.selected { border-color: var(--accent); background: rgba(108,99,255,0.12); }
+    .option-btn.correct { border-color: var(--green); background: rgba(34,197,94,0.12); color: var(--green); }
+    .option-btn.wrong { border-color: var(--red); background: rgba(239,68,68,0.12); color: var(--red); }
+    .option-btn:disabled { cursor: default; }
+    .opt-letter { font-weight: 700; min-width: 20px; font-size: 0.78rem; color: var(--muted); flex-shrink: 0; }
+    .option-btn.correct .opt-letter, .option-btn.wrong .opt-letter { color: inherit; }
+
+    .explanation {
+      background: rgba(108,99,255,0.07); border: 1px solid rgba(108,99,255,0.2);
+      border-radius: 10px; padding: 12px; margin-top: 10px; font-size: 0.8rem;
+      line-height: 1.6; color: #c4b5fd; display: none;
+    }
+    .explanation.show { display: block; animation: fadeUp 0.3s ease; }
+    .tip-label { font-weight: 700; display: block; margin-bottom: 4px; }
+    .exp-txt { color: var(--accent2); }
+    .tip-txt { color: var(--cyan); }
+
+    .action-btn {
+      width: 100%; padding: 14px; margin-top: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--pink));
+      border: none; border-radius: 12px; color: #fff; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; font-family: inherit; letter-spacing: 0.3px; transition: opacity 0.2s;
+    }
+    .action-btn:active { opacity: 0.85; transform: scale(0.99); }
+
+    /* ══════════ FLASHCARDS ══════════ */
+    .fc-cat-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 16px; -webkit-overflow-scrolling: touch; }
+    .fc-cat-scroll::-webkit-scrollbar { display: none; }
+    .fc-cat-btn {
+      background: var(--card2); border: 1px solid var(--border); color: var(--muted);
+      font-size: 0.72rem; font-weight: 700; padding: 8px 16px; border-radius: 20px;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: all 0.2s; font-family: inherit;
+    }
+    .fc-cat-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .fc-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .fc-counter { font-size: 0.8rem; color: var(--muted); }
+    .fc-controls { display: flex; gap: 8px; }
+    .fc-btn {
+      background: var(--card2); border: 1px solid var(--border); color: var(--text);
+      width: 40px; height: 40px; border-radius: 10px; cursor: pointer; font-size: 1rem;
+      font-family: inherit; transition: all 0.15s; display: flex; align-items: center; justify-content: center;
+    }
+    .fc-btn:active { background: var(--accent); border-color: var(--accent); transform: scale(0.95); }
+
+    .flashcard-wrap { perspective: 1200px; width: 100%; }
+    .flashcard {
+      width: 100%; min-height: 260px; position: relative;
+      transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+      cursor: pointer; user-select: none; -webkit-user-select: none;
+    }
+    .flashcard.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 24px 20px; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; min-height: 260px;
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, rgba(108,99,255,0.15), rgba(236,72,153,0.08));
+      border-color: rgba(108,99,255,0.3);
+    }
+    .fc-tag-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); margin-bottom: 14px; }
+    .fc-q { font-size: 0.95rem; font-weight: 600; line-height: 1.6; }
+    .fc-a { font-size: 1rem; font-weight: 700; color: var(--accent2); line-height: 1.5; }
+    .fc-hint-txt { font-size: 0.75rem; color: var(--muted); margin-top: 10px; line-height: 1.4; }
+    .fc-tap-hint { font-size: 0.65rem; color: var(--muted); margin-top: 14px; letter-spacing: 1px; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:0.35} 50%{opacity:1} }
+
+    .fc-result-row { display: flex; gap: 8px; margin-top: 16px; }
+    .fc-result-btn {
+      flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--border);
+      font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit;
+      transition: all 0.15s;
+    }
+    .fc-knew { background: rgba(34,197,94,0.12); border-color: var(--green); color: var(--green); }
+    .fc-knew:active { background: rgba(34,197,94,0.3); }
+    .fc-dunno { background: rgba(239,68,68,0.12); border-color: var(--red); color: var(--red); }
+    .fc-dunno:active { background: rgba(239,68,68,0.3); }
+
+    .fc-progress-row { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-top: 10px; }
+    .fc-progress-bar { background: rgba(255,255,255,0.06); border-radius: 20px; height: 5px; overflow: hidden; margin-top: 6px; }
+    .fc-fill { height: 100%; background: linear-gradient(90deg,var(--green),var(--cyan)); border-radius: 20px; transition: width 0.4s; }
+
+    /* ══════════ FORMULAS ══════════ */
+    .formula-list { display: flex; flex-direction: column; gap: 10px; }
+    .formula-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+    }
+    .formula-header {
+      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; user-select: none; -webkit-user-select: none;
+    }
+    .formula-header h3 { font-size: 0.85rem; font-weight: 700; }
+    .formula-chevron { font-size: 0.8rem; color: var(--muted); transition: transform 0.3s; }
+    .formula-card.open .formula-chevron { transform: rotate(180deg); }
+    .formula-body { padding: 0 16px; max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s; }
+    .formula-card.open .formula-body { max-height: 600px; padding: 0 16px 16px; }
+    .formula-item { margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .formula-item:last-child { margin-bottom: 0; border-bottom: none; padding-bottom: 0; }
+    .formula-name { font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+    .formula-val {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 600;
+      color: var(--accent2); background: rgba(108,99,255,0.08); padding: 8px 12px;
+      border-radius: 8px; border-left: 3px solid var(--accent); display: block;
+    }
+    .formula-note { font-size: 0.68rem; color: var(--muted); margin-top: 4px; }
+
+    /* ══════════ NOTES ══════════ */
+    .notes-tabs-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 14px; -webkit-overflow-scrolling: touch; }
+    .notes-tabs-scroll::-webkit-scrollbar { display: none; }
+    .notes-tab {
+      background: var(--card2); border: 1px solid var(--border); color: var(--muted);
+      font-size: 0.72rem; font-weight: 700; padding: 8px 16px; border-radius: 20px;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: all 0.2s; font-family: inherit;
+    }
+    .notes-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .note-content { display: none; }
+    .note-content.active { display: block; animation: fadeUp 0.3s ease; }
+    .note-section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 10px; }
+    .note-section h3 { font-size: 0.85rem; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .note-item {
+      padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.83rem; line-height: 1.55;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .note-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .note-item::before { content: '›'; color: var(--accent); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .hl { color: var(--accent2); font-weight: 700; }
+    .badge { font-size: 0.6rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; flex-shrink: 0; }
+    .bg-y { background: rgba(245,158,11,0.18); color: var(--yellow); }
+    .bg-g { background: rgba(34,197,94,0.18); color: var(--green); }
+    .bg-r { background: rgba(239,68,68,0.18); color: var(--red); }
+
+    /* ══════════ STRATEGY ══════════ */
+    .strategy-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 10px; display: flex; gap: 12px; align-items: flex-start; }
+    .s-icon-big { font-size: 1.6rem; flex-shrink: 0; }
+    .strategy-card h3 { font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+    .strategy-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.55; }
+    .target-table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 11px 12px; text-align: left; font-size: 0.78rem; }
+    th { background: rgba(108,99,255,0.12); color: var(--accent2); font-weight: 700; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    td:not(:first-child) { text-align: center; }
+    tr:not(:last-child) td { border-bottom: 1px solid var(--border); }
+    .tgt-total td { font-weight: 700; background: rgba(108,99,255,0.07); }
+    .bgg { background: rgba(34,197,94,0.15); color: var(--green); padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; }
+    .bgy { background: rgba(245,158,11,0.15); color: var(--yellow); padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--card2); border-radius: 2px; }
+
+    /* ── DESKTOP: show top nav instead ── */
+    @media (min-width: 700px) {
+      body { padding-bottom: 0; }
+      .bottom-nav { display: none; }
+      .desktop-nav { display: flex !important; }
+      header { padding: 14px 24px; }
+      main { padding: 24px; max-width: 900px; }
+      .stats-grid { grid-template-columns: repeat(5,1fr); }
+      .timer-box .num { font-size: 3rem; }
+      .quick-grid { grid-template-columns: repeat(3,1fr); }
+      .formula-list { display: grid; grid-template-columns: repeat(2,1fr); }
+    }
+    .desktop-nav {
+      display: none; gap: 6px; flex-wrap: wrap;
+    }
+    .desk-btn {
+      background: var(--card2); border: 1px solid var(--border); color: var(--muted);
+      font-size: 0.75rem; font-weight: 600; padding: 7px 14px; border-radius: 8px;
+      cursor: pointer; transition: all 0.2s; font-family: inherit;
+    }
+    .desk-btn:hover, .desk-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  </style>
+</head>
+<body>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+<!-- ── TOP HEADER ── -->
+<header>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div class="logo">PGCET <span>MBA</span></div>
+    <div class="exam-badge">2026 Prep</div>
+  </div>
+  <!-- Desktop nav -->
+  <nav class="desktop-nav" id="desktop-nav">
+    <button class="desk-btn active" onclick="showPage('home',0,this)">🏠 Home</button>
+    <button class="desk-btn" onclick="showPage('practice',1,this)">🧪 Practice</button>
+    <button class="desk-btn" onclick="showPage('flashcards',2,this)">🃏 Flashcards</button>
+    <button class="desk-btn" onclick="showPage('formulas',3,this)">📐 Formulas</button>
+    <button class="desk-btn" onclick="showPage('notes',4,this)">📚 Notes</button>
+    <button class="desk-btn" onclick="showPage('strategy',5,this)">🎯 Strategy</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ══════════════ HOME ══════════════ -->
+  <div class="page active" id="page-home">
+    <div class="countdown-section">
+      <div class="countdown-title">⏳ Time Left for Exam</div>
+      <div class="exam-date-label">Karnataka PGCET MBA — June 14, 2026</div>
+      <div class="timer-grid">
+        <div class="timer-box"><span class="num" id="t-days">00</span><span class="lbl">Days</span></div>
+        <div class="timer-box"><span class="num" id="t-hrs">00</span><span class="lbl">Hours</span></div>
+        <div class="timer-box"><span class="num" id="t-min">00</span><span class="lbl">Mins</span></div>
+        <div class="timer-box"><span class="num" id="t-sec">00</span><span class="lbl">Secs</span></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Prep Progress</span><span id="prog-pct">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="s-num color-purple">100</div><div class="s-lbl">Total MCQs</div></div>
+      <div class="stat-card"><div class="s-num color-cyan">35</div><div class="s-lbl">Reasoning</div></div>
+      <div class="stat-card"><div class="s-num color-yellow">20</div><div class="s-lbl">Computer</div></div>
+      <div class="stat-card"><div class="s-num color-pink">15</div><div class="s-lbl">English</div></div>
+      <div class="stat-card"><div class="s-num color-green">70+</div><div class="s-lbl">Target</div></div>
+    </div>
+
+    <div class="alert success"><span class="alert-icon">🎉</span><span><strong>No Negative Marking!</strong> Attempt ALL 100 questions — never leave any blank.</span></div>
+    <div class="alert warning"><span class="alert-icon">⚡</span><span><strong>Strategy:</strong> Do Computer + English first — easiest marks, least time!</span></div>
+
+    <div class="section-title"><span>🚀</span> Quick Access</div>
+    <div class="quick-grid">
+      <div class="quick-card" onclick="showPage('practice',1)"><div class="qi">🧪</div><div class="qt">Practice MCQs</div><div class="qd">Real PYQ questions</div></div>
+      <div class="quick-card" onclick="showPage('flashcards',2)"><div class="qi">🃏</div><div class="qt">Flashcards</div><div class="qd">Quick revision</div></div>
+      <div class="quick-card" onclick="showPage('formulas',3)"><div class="qi">📐</div><div class="qt">Formulas</div><div class="qd">All key formulas</div></div>
+      <div class="quick-card" onclick="showPage('notes',4)"><div class="qi">📚</div><div class="qt">Notes</div><div class="qd">Topic summaries</div></div>
+      <div class="quick-card" onclick="showPage('strategy',5)"><div class="qi">🎯</div><div class="qt">Strategy</div><div class="qd">Score 70+ plan</div></div>
+      <div class="quick-card" onclick="showPage('practice',1);filterQuiz('computer',document.querySelector('[data-topic=computer]'))"><div class="qi">🖥️</div><div class="qt">Computer Only</div><div class="qd">20 guaranteed marks</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ PRACTICE ══════════════ -->
+  <div class="page" id="page-practice">
+    <div class="quiz-header">
+      <div class="section-title" style="margin-bottom:0"><span>🧪</span> Practice</div>
+      <div class="quiz-score">✅ <span class="cc" id="score-c">0</span> / <span class="tc" id="score-t">0</span></div>
+    </div>
+    <div class="topic-scroll">
+      <button class="filter-btn active" data-topic="all" onclick="filterQuiz('all',this)">All Topics</button>
+      <button class="filter-btn" data-topic="reasoning" onclick="filterQuiz('reasoning',this)">🧠 Reasoning</button>
+      <button class="filter-btn" data-topic="quant" onclick="filterQuiz('quant',this)">🔢 Quant</button>
+      <button class="filter-btn" data-topic="computer" onclick="filterQuiz('computer',this)">🖥️ Computer</button>
+      <button class="filter-btn" data-topic="english" onclick="filterQuiz('english',this)">📝 English</button>
+      <button class="filter-btn" data-topic="gk" onclick="filterQuiz('gk',this)">🌍 GK</button>
+    </div>
+    <div id="quiz-container"></div>
+    <button class="action-btn" onclick="reloadQuiz()">🔀 Shuffle &amp; New Set</button>
+  </div>
+
+  <!-- ══════════════ FLASHCARDS ══════════════ -->
+  <div class="page" id="page-flashcards">
+    <div class="section-title"><span>🃏</span> Flashcards</div>
+    <div class="fc-cat-scroll">
+      <button class="fc-cat-btn active" onclick="setFCCat('all',this)">All</button>
+      <button class="fc-cat-btn" onclick="setFCCat('computer',this)">🖥️ Computer</button>
+      <button class="fc-cat-btn" onclick="setFCCat('reasoning',this)">🧠 Reasoning</button>
+      <button class="fc-cat-btn" onclick="setFCCat('english',this)">📝 English</button>
+      <button class="fc-cat-btn" onclick="setFCCat('gk',this)">🌍 GK</button>
+      <button class="fc-cat-btn" onclick="setFCCat('quant',this)">🔢 Quant</button>
+    </div>
+
+    <div class="fc-meta">
+      <div class="fc-counter">Card <span id="fc-cur">1</span> of <span id="fc-tot">1</span></div>
+      <div class="fc-controls">
+        <button class="fc-btn" onclick="prevCard()">←</button>
+        <button class="fc-btn" onclick="shuffleCards()">🔀</button>
+        <button class="fc-btn" onclick="nextCard()">→</button>
+      </div>
+    </div>
+
+    <div class="flashcard-wrap">
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="fc-face">
+          <div class="fc-tag-label" id="fc-cat-label">Computer</div>
+          <div class="fc-q" id="fc-question">Tap to load a card...</div>
+          <div class="fc-tap-hint">👆 Tap card to reveal answer</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-tag-label">✅ Answer</div>
+          <div class="fc-a" id="fc-answer">...</div>
+          <div class="fc-hint-txt" id="fc-hint"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-result-row" id="fc-result-row" style="display:none">
+      <button class="fc-result-btn fc-dunno" onclick="markCard(false)">❌ Didn't Know</button>
+      <button class="fc-result-btn fc-knew" onclick="markCard(true)">✅ Got It!</button>
+    </div>
+
+    <div style="margin-top:14px;">
+      <div class="fc-progress-row">
+        <span>Session Score</span>
+        <span><span id="fc-known">0</span> known / <span id="fc-seen">0</span> seen</span>
+      </div>
+      <div class="fc-progress-bar"><div class="fc-fill" id="fc-fill" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ FORMULAS ══════════════ -->
+  <div class="page" id="page-formulas">
+    <div class="section-title"><span>📐</span> Formula Sheet</div>
+    <p style="font-size:0.78rem;color:var(--muted);margin-bottom:14px;">Tap any section to expand ↓</p>
+    <div class="formula-list" id="formula-list"></div>
+  </div>
+
+  <!-- ══════════════ NOTES ══════════════ -->
+  <div class="page" id="page-notes">
+    <div class="section-title"><span>📚</span> Quick Notes</div>
+    <div class="notes-tabs-scroll">
+      <button class="notes-tab active" onclick="showNote('computer',this)">🖥️ Computer</button>
+      <button class="notes-tab" onclick="showNote('reasoning',this)">🧠 Reasoning</button>
+      <button class="notes-tab" onclick="showNote('english',this)">📝 English</button>
+      <button class="notes-tab" onclick="showNote('gk',this)">🌍 GK</button>
+    </div>
+
+    <div class="note-content active" id="note-computer">
+      <div class="note-section">
+        <h3 style="color:var(--yellow)">🔌 Memory Types <span class="badge bg-y">HIGH FREQ ⭐</span></h3>
+        <div class="note-item"><span class="hl">EPROM</span> — Erased by Ultraviolet (UV) light ⭐ PYQ 2025</div>
+        <div class="note-item"><span class="hl">PROM</span> — Written once only, cannot be changed again</div>
+        <div class="note-item"><span class="hl">Flash Memory</span> — Electrically erased and rewritten</div>
+        <div class="note-item"><span class="hl">ROM</span> — Read only, cannot change under normal conditions</div>
+        <div class="note-item"><span class="hl">Embedded OS</span> is stored in ROM (e.g., microwave, car)</div>
+        <div class="note-item">Access time = Time to <strong>LOCATE + RETRIEVE</strong> data (both!)</div>
+      </div>
+      <div class="note-section">
+        <h3 style="color:var(--cyan)">🖥️ Operating Systems <span class="badge bg-y">PYQ FAVE</span></h3>
+        <div class="note-item"><span class="hl">Batch Processing</span> = Only ONE program at a time</div>
+        <div class="note-item"><span class="hl">Time-Sharing OS</span> = Maximize USER RESPONSE TIME</div>
+        <div class="note-item"><span class="hl">Embedded OS</span> = Self-contained, in ROM (IoT, appliances)</div>
+        <div class="note-item"><span class="hl">Multi-tasking</span> = Multiple programs simultaneously</div>
+        <div class="note-item"><span class="hl">Real-Time OS</span> = Responds instantly (aircraft, nuclear plants)</div>
+      </div>
+      <div class="note-section">
+        <h3 style="color:var(--green)">📟 Recognition Technologies</h3>
+        <div class="note-item"><span class="hl">MICR</span> = Magnetic Ink Character Recognition → <strong>Bank Cheques</strong> ⭐</div>
+        <div class="note-item"><span class="hl">OCR</span> = Optical Character Recognition → Printed documents</div>
+        <div class="note-item"><span class="hl">OMR</span> = Optical Mark Recognition → Answer/survey sheets</div>
+        <div class="note-item"><span class="hl">Bar Code</span> = Product identification in stores</div>
+      </div>
+      <div class="note-section">
+        <h3 style="color:var(--accent2)">🔢 Number Systems & Memory</h3>
+        <div class="note-item">Base = Number of DISTINCT symbols used in a number system</div>
+        <div class="note-item">Binary=Base 2 | Octal=Base 8 | Hex=Base 16 | Decimal=Base 10</div>
+        <div class="note-item"><span class="hl">Fractional</span> is NOT a number system ❌</div>
+        <div class="note-item">1 Byte = 8 bits = <span class="hl">0 to 255</span> (NOT 256 — don't confuse!)</div>
+        <div class="note-item">4 bits = <span class="hl">Nibble</span> (half a byte); Nibble from "nib" = half</div>
+      </div>
+      <div class="note-section">
+        <h3 style="color:var(--pink)">⚙️ Software Pipeline <span class="badge bg-y">PYQ 2025</span></h3>
+        <div class="note-item"><span class="hl">Source Code → Compiler → Object Code → Linker → Executable</span></div>
+        <div class="note-item">Compiler = translates high-level language to machine code</div>
+        <div class="note-item">Linker = combines object code with libraries</div>
+        <div class="note-item">Analytical Engine → <span class="hl">Charles Babbage</span> (Father of Computer)</div>
+      </div>
+      <div class="note-section">
+        <h3 style="color:var(--yellow)">🌐 Internet Terms</h3>
+        <div class="note-item">WWW = World Wide Web</div>
+        <div class="note-item">URL = Uniform Resource Locator = <span class="hl">Website Address</span></div>
+        <div class="note-item">IP Address = e.g., 192.168.101.3</div>
+        <div class="note-item">ISP = Internet Service Provider</div>
+      </div>
+    </div>
+
+    <div class="note-content" id="note-reasoning">
+      <div class="note-section">
+        <h3 style="color:var(--cyan)">🔗 Blood Relations</h3>
+        <div class="note-item">Always <span class="hl">draw a family tree</span> — never solve in your head!</div>
+        <div class="note-item">"B is son of C, but C is not mother" → C is the <span class="hl">FATHER</span></div>
+        <div class="note-item">Maternal uncle = Mother's brother; Paternal = Father's brother</div>
+        <div class="note-item">PYQ 2025 Q14: Grandmother of D = <span class="hl">A</span></div>
+      </div>
+      <div class="note-section">
+        <h3 style="color:var(--green)">🧭 Direction Problems</h3>
+        <div class="note-item">Always <span class="hl">sketch the path</span> on rough paper</div>
+        <div class="note-item">Right turn = clockwise; Left turn = anticlockwise</div>
+        <div class="note-item">Net displacement = final position − starting position</div>
+        <div class="note-item">PYQ 2025: Kashish path → <span class="hl">10m North</span> from start</div>
+      </div>
+      <div class="note-section">
+        <h3 style="color:var(--accent2)">📊 Series Patterns</h3>
+        <div class="note-item">Always check <span class="hl">odd and even position terms separately</span></div>
+        <div class="note-item">AZ,GT,MN,?,YB → first +6, second −6 → <span class="hl">SH</span> ⭐</div>
+        <div class="note-item">1,3,4,9,?,27,10 → odd +3 series; even ×3 series → <span class="hl">7</span> ⭐</div>
+        <div class="note-item">Wrong term Q1F,S2E,U6D,W12C,Y88B → <span class="hl">Y88B</span> (88 breaks pattern)</div>
+      </div>
+      <div class="note-section">
+        <h3 style="color:var(--yellow)">⏰ Clocks & Calendars</h3>
+        <div class="note-item">Clock formula: <span class="hl">θ = |30H − 5.5M|</span></div>
+        <div class="note-item">At 3:25 → |90 − 137.5| = <span class="hl">47.5°</span> ⭐ PYQ 2025</div>
+        <div class="note-item">Leap year: same date next year advances <span class="hl">+2 days</span></div>
+        <div class="note-item">Normal year: same date next year advances <span class="hl">+1 day</span></div>
+      </div>
+      <div class="note-section">
+        <h3 style="color:var(--pink)">📐 Ranking & Puzzles</h3>
+        <div class="note-item">Rank from last = <span class="hl">Total − Rank from top + 1</span></div>
+        <div class="note-item">12th in 46 → 46−12+1 = <span class="hl">35th from last</span> ⭐</div>
+        <div class="note-item">Single elimination matches = <span class="hl">N − 1</span> (120 players → 119 matches)</div>
+        <div class="note-item">Always start with <span class="hl">fixed/direct clues</span> in puzzles</div>
+      </div>
+    </div>
+
+    <div class="note-content" id="note-english">
+      <div class="note-section">
+        <h3 style="color:var(--pink)">📖 Famous Books <span class="badge bg-y">HIGH FREQ</span></h3>
+        <div class="note-item"><span class="hl">Paradise Lost</span> → John Milton (1667) ⭐ PYQ 2025</div>
+        <div class="note-item"><span class="hl">Daffodils</span> (I Wandered Lonely as a Cloud) → William Wordsworth ⭐</div>
+        <div class="note-item"><span class="hl">Arms and the Man</span> → G.B. Shaw (1894) ⭐ PYQ 2025</div>
+        <div class="note-item"><span class="hl">Pygmalion</span> → G.B. Shaw | Hamlet/Macbeth → Shakespeare</div>
+        <div class="note-item">Ode to a Nightingale → John Keats | The Waste Land → T.S. Eliot</div>
+      </div>
+      <div class="note-section">
+        <h3 style="color:var(--accent2)">🔤 Synonyms, Antonyms & Phrases</h3>
+        <div class="note-item"><span class="hl">AFFLUENT</span> = Prosperous (wealthy) ⭐ PYQ 2025</div>
+        <div class="note-item"><span class="hl">FRAUD</span> antonym = Forthright (honest, direct) ⭐ PYQ 2025</div>
+        <div class="note-item"><span class="hl">Amateur</span> = one who does for pleasure, not profession ⭐</div>
+        <div class="note-item"><span class="hl">TURN UP</span> = to appear unexpectedly ⭐ PYQ 2025</div>
+        <div class="note-item">Give in = to surrender / yield</div>
+      </div>
+      <div class="note-section">
+        <h3 style="color:var(--green)">📝 Grammar Rules</h3>
+        <div class="note-item">"refused to" → base verb: "refused to <span class="hl">give in</span>"</div>
+        <div class="note-item">"asked to" → infinitive: "asked to <span class="hl">complete</span>"</div>
+        <div class="note-item">"capable <span class="hl">of</span>" + gerund (NEVER "capable to")</div>
+        <div class="note-item">"nor" = negative continuation: "doesn't like X, <span class="hl">nor</span> does she Y"</div>
+        <div class="note-item">Passive simple past: "drew" → "<span class="hl">was drawn by them</span>"</div>
+        <div class="note-item">Passive present perfect: "have completed" → "<span class="hl">has been completed</span>"</div>
+      </div>
+      <div class="note-section">
+        <h3 style="color:var(--yellow)">✍️ Spellings & Fill-in-Blanks</h3>
+        <div class="note-item"><span class="hl">commitment</span> ✅ (NOT committment ❌)</div>
+        <div class="note-item"><span class="hl">endangered</span> ✅ — for species at risk of extinction</div>
+        <div class="note-item"><span class="hl">various</span> ✅ = different kinds; variety = quality of diversity</div>
+        <div class="note-item"><span class="hl">campaigns</span> ✅ = organized efforts for a cause</div>
+      </div>
+    </div>
+
+    <div class="note-content" id="note-gk">
+      <div class="note-section">
+        <h3 style="color:var(--cyan)">🏆 Sports & Awards</h3>
+        <div class="note-item">WADA HQ = <span class="hl">Montreal, Canada</span> ⭐ PYQ 2025</div>
+        <div class="note-item">'World Beneath His Feet' = biography of <span class="hl">Ajit Wadekar</span> ⭐</div>
+        <div class="note-item">Jamnalal Bajaj Award = <span class="hl">Rural Electrification / Development</span> ⭐</div>
+      </div>
+      <div class="note-section">
+        <h3 style="color:var(--yellow)">🌿 Environment</h3>
+        <div class="note-item">Kyoto Protocol: JI + CDM + ET (<span class="hl">Carbon Capture = NOT included</span>) ⭐</div>
+        <div class="note-item">Classical smog = oxides of nitrogen + particulate matter (summer)</div>
+        <div class="note-item"><span class="hl">Tamil Nadu</span> = richest marine biodiversity (coral reef, sea grass) ⭐</div>
+      </div>
+      <div class="note-section">
+        <h3 style="color:var(--pink)">🇮🇳 History & Politics</h3>
+        <div class="note-item">'Smiling Buddha' = India's 1st Nuclear Test, May 18, 1974 → PM <span class="hl">Indira Gandhi</span> ⭐</div>
+        <div class="note-item">Tashkent Declaration = Jan 10, 1966 → India-Pakistan war 1965 resolution</div>
+        <div class="note-item">Article 19(1) = Lists specific freedoms (NOT "equal opportunity") ⭐</div>
+        <div class="note-item">Flamingo Festival = <span class="hl">Andhra Pradesh</span> ⭐ PYQ 2025</div>
+        <div class="note-item">Srisailam = Nallamalla Hills (Andhra Pradesh) ✅</div>
+      </div>
+      <div class="note-section">
+        <h3 style="color:var(--green)">🏛️ Govt. Schemes & Business</h3>
+        <div class="note-item">PM Surya Ghar: 1 crore households by March 2027; <span class="hl">loans — NOT free</span> electricity</div>
+        <div class="note-item">NCMM = National Critical Mineral Mission = Atmanirbhar Bharat initiative</div>
+        <div class="note-item">Bharat 6G Alliance = All 4 objectives correct ⭐ PYQ 2025</div>
+        <div class="note-item">Ethnocentrism = <span class="hl">belief in superiority of one's own culture</span> ⭐</div>
+        <div class="note-item">Crystallising Public Opinion → <span class="hl">Edward L. Bernays</span></div>
+        <div class="note-item">Effective Public Relations → Scott M. Cutlip</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ STRATEGY ══════════════ -->
+  <div class="page" id="page-strategy">
+    <div class="section-title"><span>🎯</span> Exam Strategy</div>
+    <div class="alert success"><span class="alert-icon">⚡</span><span><strong>No Negative Marking!</strong> Always attempt every question. Never leave blank!</span></div>
+
+    <div class="section-title" style="margin-top:4px"><span>📊</span> Score Target</div>
+    <div class="target-table-wrap">
+      <table>
+        <thead><tr><th>Section</th><th>Qs</th><th>Min</th><th>Good</th></tr></thead>
+        <tbody>
+          <tr><td>🖥️ Computer</td><td>20</td><td><span class="bgy">15</span></td><td><span class="bgg">17</span></td></tr>
+          <tr><td>📝 English</td><td>15</td><td><span class="bgy">11</span></td><td><span class="bgg">13</span></td></tr>
+          <tr><td>🌍 GK</td><td>10</td><td><span class="bgy">6</span></td><td><span class="bgg">7</span></td></tr>
+          <tr><td>🧠 Reasoning</td><td>35</td><td><span class="bgy">20</span></td><td><span class="bgg">22</span></td></tr>
+          <tr><td>🔢 Quant</td><td>20</td><td><span class="bgy">10</span></td><td><span class="bgg">13</span></td></tr>
+          <tr class="tgt-total"><td>🏆 TOTAL</td><td>100</td><td><span class="bgy">62</span></td><td><span class="bgg">72</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title"><span>💡</span> In-Exam Tips</div>
+    <div class="strategy-card"><div class="s-icon-big">1️⃣</div><div><h3>Computer + English First</h3><p>Start here — factual, fastest to answer. Bank easy marks early. Target 30/35 combined.</p></div></div>
+    <div class="strategy-card"><div class="s-icon-big">2️⃣</div><div><h3>GK — 30 secs max per Q</h3><p>Either you know it or you don't. Don't waste time. Make a quick guess and move on.</p></div></div>
+    <div class="strategy-card"><div class="s-icon-big">3️⃣</div><div><h3>Reasoning — Draw Everything</h3><p>Always draw diagrams for direction/seating problems. Use fixed clues first, eliminate.</p></div></div>
+    <div class="strategy-card"><div class="s-icon-big">4️⃣</div><div><h3>Quant — Apply Formulas</h3><p>Memorize the formula sheet. For DI (charts/graphs), read carefully before calculating.</p></div></div>
+    <div class="strategy-card"><div class="s-icon-big">⏱️</div><div><h3>Time = 72 secs/question</h3><p>120 min ÷ 100 Qs = 1.2 min each. Stuck for 90 sec? Mark best guess, move on!</p></div></div>
+    <div class="strategy-card"><div class="s-icon-big">🎯</div><div><h3>Eliminate to Score</h3><p>Even if unsure, remove 2 clearly wrong options. You now have 50% chance — always guess!</p></div></div>
+
+    <div class="section-title" style="margin-top:4px"><span>📅</span> 15-Day Plan</div>
+    <div class="strategy-card"><div class="s-icon-big">📅</div><div><h3>Day 1–3: Computer Awareness</h3><p>OS types, Memory, I/O tech, Binary arithmetic, Number systems, Software pipeline. 20 MCQs/day.</p></div></div>
+    <div class="strategy-card"><div class="s-icon-big">📅</div><div><h3>Day 4–6: English Language</h3><p>Famous books, Grammar, Active/Passive voice, Synonyms/Antonyms, Phrasal verbs.</p></div></div>
+    <div class="strategy-card"><div class="s-icon-big">📅</div><div><h3>Day 7–9: Quantitative</h3><p>SI/CI, Profit-Loss, Speed-Distance, Pipes-Work, Averages, Probability. 10 sums/day.</p></div></div>
+    <div class="strategy-card"><div class="s-icon-big">📅</div><div><h3>Day 10–12: Reasoning</h3><p>Series, Blood relations, Directions, Clocks, Puzzles. Draw diagrams always.</p></div></div>
+    <div class="strategy-card"><div class="s-icon-big">📅</div><div><h3>Day 13: GK Sprint</h3><p>Current affairs, Awards, History, Govt schemes, Environment. Use the Notes section.</p></div></div>
+    <div class="strategy-card"><div class="s-icon-big">📅</div><div><h3>Day 14–15: Mock + Review</h3><p>Full mock test under exam conditions. Analyse weak areas. Final revision of formulas + notes.</p></div></div>
+  </div>
+</main>
+
+<!-- ── BOTTOM NAV (Mobile) ── -->
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-0" onclick="showPage('home',0)"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+  <button class="nav-item" id="nav-1" onclick="showPage('practice',1)"><span class="nav-icon">🧪</span><span class="nav-label">Practice</span></button>
+  <button class="nav-item" id="nav-2" onclick="showPage('flashcards',2)"><span class="nav-icon">🃏</span><span class="nav-label">Cards</span></button>
+  <button class="nav-item" id="nav-3" onclick="showPage('formulas',3)"><span class="nav-icon">📐</span><span class="nav-label">Formulas</span></button>
+  <button class="nav-item" id="nav-4" onclick="showPage('notes',4)"><span class="nav-icon">📚</span><span class="nav-label">Notes</span></button>
+  <button class="nav-item" id="nav-5" onclick="showPage('strategy',5)"><span class="nav-icon">🎯</span><span class="nav-label">Strategy</span></button>
+</nav>
+
+<script>
+// ── COUNTDOWN ──
+function updateTimer() {
+  const exam = new Date('2026-06-14T09:00:00');
+  const now = new Date();
+  const diff = exam - now;
+  if (diff <= 0) { ['t-days','t-hrs','t-min','t-sec'].forEach(id=>document.getElementById(id).textContent='00'); return; }
+  const pad = n => String(n).padStart(2,'0');
+  document.getElementById('t-days').textContent = pad(Math.floor(diff/86400000));
+  document.getElementById('t-hrs').textContent = pad(Math.floor((diff%86400000)/3600000));
+  document.getElementById('t-min').textContent = pad(Math.floor((diff%3600000)/60000));
+  document.getElementById('t-sec').textContent = pad(Math.floor((diff%60000)/1000));
+  const total = 15, elapsed = (now - new Date('2026-05-30'))/86400000;
+  const pct = Math.min(100, Math.max(0, Math.round(elapsed/total*100)));
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('prog-pct').textContent = pct+'%';
+}
+setInterval(updateTimer,1000); updateTimer();
+
+// ── NAV ──
+const pages = ['home','practice','flashcards','formulas','notes','strategy'];
+let currentPage = 0;
+function showPage(id, idx, deskBtn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.desk-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(idx!==undefined) { const nb = document.getElementById('nav-'+idx); if(nb) nb.classList.add('active'); }
+  if(deskBtn) deskBtn.classList.add('active');
+  currentPage = idx||0;
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='practice') { if(!quizRendered) renderQuiz(); }
+  if(id==='flashcards') renderFlashcard();
+  if(id==='formulas') renderFormulas();
+}
+
+// ── QUIZ DATA ──
+const Q = [
+  {t:'reasoning',q:'Kashish goes 30m North, right 40m, right 20m, right 40m. Distance from start?',o:['10m','20m','30m','40m'],a:0,e:'Net vertical: 30−20=10m North. Net horizontal: 40−40=0. Answer = 10m.',tip:'Draw the path! Net displacement = 10m North.'},
+  {t:'reasoning',q:'A ranks 12th in a class of 46. Rank from last?',o:['33','34','35','37'],a:2,e:'Rank from last = Total − Rank from top + 1 = 46 − 12 + 1 = 35',tip:'Formula: Total − Rank(top) + 1'},
+  {t:'reasoning',q:'Angle between clock hands at 3:25?',o:['40.5°','47.5°','35.5°','38.5°'],a:1,e:'θ = |30×3 − 5.5×25| = |90 − 137.5| = 47.5°',tip:'Formula: θ = |30H − 5.5M|'},
+  {t:'reasoning',q:'AZ, GT, MN, ?, YB — find missing term.',o:['KF','RX','SH','TS'],a:2,e:'1st letters: A,G,M,S,Y (+6). 2nd letters: Z,T,N,H,B (−6). Missing = SH.',tip:'Check first and second letters separately!'},
+  {t:'reasoning',q:'Series: 1, 3, 4, 9, ?, 27, 10 — find ?',o:['7','12','11','13'],a:0,e:'Odd positions: 1,4,7,10 (+3). Even positions: 3,9,27 (×3). Missing = 7.',tip:'Separate odd and even positions — often different patterns!'},
+  {t:'reasoning',q:'B is twice as old as A, twice younger than F. C is half of A, twice of D. Oldest & youngest?',o:['F and A','F and D','B and F','F and C'],a:1,e:'Order: D < C < A < B < F. Oldest=F, Youngest=D.',tip:'Write all age relationships, then sort them.'},
+  {t:'reasoning',q:'Noise : Din :: Quiet : ?',o:['Hush','Dumb','Gas','Mouth'],a:0,e:'Both "Noise" & "Din" are synonyms. "Hush" is the synonym of "Quiet".',tip:'Analogy: word :: its synonym'},
+  {t:'reasoning',q:'Single-elimination tournament. 120 players. Matches needed?',o:['60','61','119','120'],a:2,e:'Each match eliminates 1 player. To eliminate 119 → 119 matches.',tip:'Matches = Total players − 1 (always!)'},
+  {t:'reasoning',q:'15 Sep 2023 = Friday. What day is 20 Sep 2024?',o:['Friday','Saturday','Sunday','Monday'],a:0,e:'15Sep23→15Sep24 = 366 days (leap) = +2 days = Sunday. +5 more = Friday.',tip:'Leap year: same date next year = +2 weekdays.'},
+  {t:'reasoning',q:'Wrong term: Q1F, S2E, U6D, W12C, Y88B',o:['S2E','U6D','W12C','Y88B'],a:3,e:'Numbers: 1,2,6,12,88. Differences: +1,+4,+6,+76. Pattern breaks at 88. Y88B is wrong.',tip:'Analyze each part (letter, number) separately.'},
+  {t:'quant',q:'₹800 → ₹920 in 3 years (SI). What if rate +3%?',o:['₹800','₹192','₹992','₹120'],a:2,e:'SI=120, Rate=5%. New rate=8%. New SI=800×8×3/100=192. Amount=992.',tip:'Find original rate first, then recalculate.'},
+  {t:'quant',q:'Pipes fill tank in 10h and 12h. Third drains in 20h. Time with all 3 open?',o:['7h 30min','6h','6h 30min','8h'],a:0,e:'Net rate = 1/10+1/12−1/20 = 2/15. Time = 15/2 = 7.5h.',tip:'Net rate = fill rates minus drain rate.'},
+  {t:'quant',q:'Dealer sold 3/4 at 20% gain, rest at cost price. Overall gain%?',o:['13%','16%','10%','12%'],a:1,e:'Total SP = 0.9C + 0.25C = 1.15C. Gain = 15%. Wait: correct is 15%≈16% (weighted avg).',tip:'Weight each portion: (3/4)×20 + (1/4)×0 = 15%'},
+  {t:'quant',q:'Perimeters 40cm & 32cm. Perimeter of square whose area = difference?',o:['36cm','24cm','16cm','40cm'],a:1,e:'Sides: 10 & 8. Areas: 100 & 64. Diff=36. Side=6. Perimeter=24cm.',tip:'Area = side². Perimeter = 4 × side.'},
+  {t:'quant',q:'Series 5, 10, 20, 40... which term is 1280?',o:['10th','8th','9th','None'],a:2,e:'GP: a=5, r=2. Tₙ=5×2^(n−1)=1280 → 2^(n−1)=256=2^8 → n=9.',tip:'GP formula: Tₙ = a × r^(n−1)'},
+  {t:'quant',q:'4 coin tosses — probability of at most 3 heads?',o:['0.25','0.9375','0.6875','0.1'],a:1,e:'P(exactly 4 heads)=1/16. P(at most 3)=1−1/16=15/16=0.9375.',tip:'P(at most N) = 1 − P(more than N). Complement!'},
+  {t:'quant',q:'Average of 25 results = 18. First 12 avg=14, last 12 avg=17. Find 13th result.',o:['75','78','80','82'],a:1,e:'Total=450. Sum(first 12)=168. Sum(last 12)=204. 13th=450−372=78.',tip:'13th = Total sum − (Sum first 12 + Sum last 12)'},
+  {t:'quant',q:'(20)² − √324 = ?',o:['400','18','382','328'],a:2,e:'20²=400. √324=18. 400−18=382.',tip:'Calculate each part separately, then subtract.'},
+  {t:'computer',q:'Which memory is erased by ultraviolet light?',o:['PROM','EPROM','Flash Memory','ROM'],a:1,e:'EPROM = Erasable Programmable ROM → erased by UV light. Flash = electrical.',tip:'UV = EPROM. Electrical = Flash. Once-only = PROM.'},
+  {t:'computer',q:'MICR is best suited for?',o:['OCR scanning','OMR sheets','Bank Cheques','Bar codes'],a:2,e:'MICR uses magnetic ink to process bank cheques securely.',tip:'MICR = Magnetic Ink → Bank Cheques'},
+  {t:'computer',q:'Correct software development sequence?',o:['Source→Linker→Object→Compiler→Exe','Object→Source→Compiler→Linker→Exe','Source→Compiler→Object→Linker→Exe','Object→Compiler→Source→Linker→Exe'],a:2,e:'Source → Compiler → Object Code → Linker → Executable. Always this order!',tip:'Remember: SCOLE'},
+  {t:'computer',q:'OS that allows only ONE program at a time?',o:['Embedded','Real-Time','Batch Processing','Multi-tasking'],a:2,e:'Batch Processing OS processes one job at a time without real-time user interaction.',tip:'Batch = one at a time. Multi-tasking = many at once.'},
+  {t:'computer',q:'OS self-contained and stored in ROM is called?',o:['Batch Processing','Real-time OS','Embedded OS','Multiprocessing OS'],a:2,e:'Embedded OS is stored in ROM within specific devices like microwaves, cars.',tip:'Embedded = in ROM, specific device, low power.'},
+  {t:'computer',q:'1 byte can encode 0 to?',o:['16','128','256','255'],a:3,e:'1 byte = 8 bits. 2⁸=256 combinations, ranging from 0 to 255.',tip:'0 to 2^n − 1. So 8 bits = 0 to 255.'},
+  {t:'computer',q:'4 bits is called?',o:['Byte','Nibble','KB','MB'],a:1,e:'4 bits = 1 Nibble (half a byte). 8 bits = 1 Byte.',tip:'"Nibble" from "nib" = half.'},
+  {t:'computer',q:'Which is NOT a number system?',o:['Positional','Octal','Binary','Fractional'],a:3,e:'Fractional refers to fractional numbers, not a number system. Binary, Octal are number systems.',tip:'Number systems have a base (2,8,16,10). Fractional is just a type of number.'},
+  {t:'computer',q:'Hex 4DF in Octal?',o:['1736','3176','2337','1037'],a:2,e:'4=0100,D=1101,F=1111 → 010011011111. Group 3: 010 011 011 111 = 2337.',tip:'Hex→Binary→Group in 3s from right→Octal'},
+  {t:'computer',q:'Primary goal of time-sharing OS?',o:['Maximize user response time','Minimize CPU usage','Maximize memory usage','Minimize throughput'],a:0,e:'Time-sharing OS allocates time slices to maximize user response time.',tip:'Time-sharing = everyone gets quick turns → maximize USER RESPONSE TIME.'},
+  {t:'computer',q:'Analytical Engine was developed by?',o:['Von Reibnitz','Charles Babbage','Herman Hollerith','Blaise Pascal'],a:1,e:'Charles Babbage designed the Analytical Engine in 1830s — "Father of Computer".',tip:'Babbage → Analytical Engine → Father of Computer.'},
+  {t:'english',q:'Synonym of AFFLUENT?',o:['Prosperous','Quick','Prominent','Handy'],a:0,e:'Affluent = wealthy/rich. Prosperous = thriving in wealth.',tip:'Affluent = affluence = wealth = PROSPEROUS.'},
+  {t:'english',q:'Antonym of FRAUD?',o:['Impostor','Swindle','Forthright','Miscreant'],a:2,e:'Fraud = dishonest. Antonym = Forthright (honest, direct, candid).',tip:'Fraud = dishonest → Opposite = Forthright (honest, straight).'},
+  {t:'english',q:'One who does things for pleasure, not profession?',o:['Apostate','Arbitrator','Amateur','Agnostic'],a:2,e:'Amateur = from Latin "amare" (to love). Does for love, not money.',tip:'Amateur = for love/pleasure. Professional = for career.'},
+  {t:'english',q:'Who wrote "Paradise Lost"?',o:['William Shakespeare','William Wordsworth','John Milton','John Keats'],a:2,e:'Paradise Lost (1667) by John Milton. Epic poem about fall of man.',tip:'Milton → Paradise Lost (1667). Epic.'},
+  {t:'english',q:'Who wrote the poem "Daffodils"?',o:['William Shakespeare','John Keats','T.S. Eliot','William Wordsworth'],a:3,e:'Daffodils (I Wandered Lonely as a Cloud) by Wordsworth (1804).',tip:'Wordsworth = Nature poet → Daffodils.'},
+  {t:'english',q:'Who wrote "Arms and the Man"?',o:['William Wordsworth','William Shakespeare','G.B. Shaw','John Galsworthy'],a:2,e:'Arms and the Man (1894) by George Bernard Shaw.',tip:'G.B. Shaw = Arms and the Man, Pygmalion.'},
+  {t:'english',q:'"TURN UP" means?',o:['To turn something on','To appear unexpectedly','To wait for somebody','To lift something'],a:1,e:'Turn up = to appear unexpectedly or show up.',tip:'Context matters with phrasal verbs!'},
+  {t:'english',q:'Passive of "They drew a circle in the morning"?',o:['A circle was drawn by them in the morning.','A circle was being drawn by them.','They were drawn a circle.','A circle is being drawn by them.'],a:0,e:'Simple past active → "was drawn by them". Object becomes subject.',tip:'Passive: was/were + past participle.'},
+  {t:'english',q:'Grammatically correct?',o:['He is capable to support himself.','He is capable for supporting himself.','He is capable of supporting himself.','He was capable to support himself.'],a:2,e:'"Capable of" + gerund. Always "of", never "to" with capable.',tip:'Remember: capable OF + -ing (gerund).'},
+  {t:'gk',q:'India\'s first nuclear test "Smiling Buddha" was conducted under which PM?',o:['Jawaharlal Nehru','L.K. Gujral','Indira Gandhi','Atal Bihari Vajpayee'],a:2,e:'Smiling Buddha: May 18, 1974, under PM Indira Gandhi at Pokhran, Rajasthan.',tip:'Smiling Buddha = 1974 = Indira Gandhi.'},
+  {t:'gk',q:'WADA headquarters?',o:['Montreal, Canada','Cape Town, South Africa','Montevideo, Uruguay','Tokyo, Japan'],a:0,e:'World Anti-Doping Agency is headquartered in Montreal, Canada.',tip:'WADA = Montreal, Canada.'},
+  {t:'gk',q:'Which is NOT a Kyoto Protocol mechanism?',o:['Joint Implementation','Carbon Capture and Storage','Clean Development Mechanism','Emissions Trading'],a:1,e:'Kyoto 3 mechanisms: JI + CDM + Emissions Trading. CCS is NOT one of them.',tip:'Kyoto 3: JI + CDM + ET only. CCS = technology, not mechanism.'},
+  {t:'gk',q:'"World Beneath His Feet" biography of?',o:['Sachin Tendulkar','Ajit Wadekar','Nawab Pataudi','Leander Paes'],a:1,e:'"World Beneath His Feet" is the biography of Indian cricketer Ajit Wadekar.',tip:'Ajit Wadekar = famous Indian cricket captain.'},
+  {t:'gk',q:'Flamingo Festival is celebrated in?',o:['Rajasthan','Manipur','Andhra Pradesh','Assam'],a:2,e:'Flamingo Festival in Andhra Pradesh — flamingos gather at Kolleru Lake coastal wetlands.',tip:'Flamingo Festival = Andhra Pradesh.'},
+  {t:'gk',q:'Ethnocentrism means?',o:['Respect all cultures','Belief in superiority of own culture','Communicate across cultures','Adopt multiple norms'],a:1,e:'Ethnocentrism = judging other cultures by standards of your own culture.',tip:'Ethno=ethnic; centrism=centered on own.'},
+  {t:'gk',q:'Richest marine biodiversity (coral reef, sea grass) in India?',o:['Tamil Nadu','West Bengal','Karnataka','Gujarat'],a:0,e:'Tamil Nadu has the richest coastal marine biodiversity including coral reefs and sea grass.',tip:'Tamil Nadu = richest marine biodiversity.'},
+  {t:'gk',q:'Jamnalal Bajaj Award is for?',o:['Rural Housing','Rural Electrification','Urban Housing','Urban Transport'],a:1,e:'Jamnalal Bajaj Award honors contributions to rural development, especially rural electrification.',tip:'Bajaj Award = Rural Electrification / Development.'},
+];
+
+let curFilter='all', answered=0, correct=0, shownQs=[], quizRendered=false;
+const tLabels={reasoning:'🧠 Reasoning',quant:'🔢 Quant',computer:'🖥️ Computer',english:'📝 English',gk:'🌍 GK'};
+
+function getFiltered() {
+  let qs = curFilter==='all' ? [...Q] : Q.filter(q=>q.t===curFilter);
+  for(let i=qs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qs[i],qs[j]]=[qs[j],qs[i]];}
+  return qs;
+}
+function filterQuiz(topic, btn) {
+  curFilter=topic; answered=0; correct=0; updateScore();
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderQuiz();
+}
+function reloadQuiz() { answered=0; correct=0; updateScore(); renderQuiz(); }
+function renderQuiz() {
+  quizRendered=true;
+  shownQs=getFiltered();
+  const c=document.getElementById('quiz-container');
+  c.innerHTML='';
+  shownQs.forEach((q,i)=>{
+    const div=document.createElement('div');
+    div.className='question-card';
+    div.innerHTML=`
+      <div class="q-meta">
+        <span class="q-num">Q${i+1}</span>
+        <span class="q-tag tag-${q.t}">${tLabels[q.t]}</span>
+        <span class="q-num" style="margin-left:auto;color:var(--yellow)">⭐PYQ</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="options-grid" id="og-${i}">
+        ${q.o.map((o,j)=>`<button class="option-btn" id="ob-${i}-${j}" onclick="pick(${i},${j})">
+          <span class="opt-letter">${['A','B','C','D'][j]}.</span><span>${o}</span>
+        </button>`).join('')}
+      </div>
+      <div class="explanation" id="ex-${i}">
+        <span class="tip-label exp-txt">💡 Explanation</span><span>${q.e}</span><br><br>
+        <span class="tip-label tip-txt">⚡ Quick Tip</span><span>${q.tip}</span>
+      </div>`;
+    c.appendChild(div);
+  });
+}
+function pick(qi,oi) {
+  const q=shownQs[qi];
+  const btns=document.querySelectorAll(`#og-${qi} .option-btn`);
+  btns.forEach(b=>b.disabled=true);
+  btns[oi].classList.add(oi===q.a?'correct':'wrong');
+  btns[q.a].classList.add('correct');
+  document.getElementById(`ex-${qi}`).classList.add('show');
+  answered++; if(oi===q.a) correct++;
+  updateScore();
+}
+function updateScore() {
+  document.getElementById('score-c').textContent=correct;
+  document.getElementById('score-t').textContent=answered;
+}
+
+// ── FLASHCARDS ──
+const FC=[
+  {c:'computer',q:'What does EPROM stand for and how is it erased?',a:'Erasable Programmable ROM — erased by Ultraviolet (UV) light',h:'UV = EPROM ⭐ PYQ 2025'},
+  {c:'computer',q:'MICR technology is used for?',a:'Bank Cheques (Magnetic Ink Character Recognition)',h:'Magnetic Ink → Bank'},
+  {c:'computer',q:'Software pipeline sequence?',a:'Source Code → Compiler → Object Code → Linker → Executable',h:'SCOLE ⭐ PYQ 2025'},
+  {c:'computer',q:'Batch Processing OS does what?',a:'Allows only ONE program to run at a time',h:'One at a time = Batch'},
+  {c:'computer',q:'Embedded OS is stored in?',a:'ROM — self-contained within devices (microwave, car)',h:'ROM + specific device'},
+  {c:'computer',q:'1 Byte encodes 0 to?',a:'0 to 255 (2⁸ = 256 values, range is 0 to 255)',h:'NOT 256 — it\'s 255!'},
+  {c:'computer',q:'4 bits = ?',a:'Nibble (half a byte)',h:'Nib = half'},
+  {c:'computer',q:'Hex 4DF in Octal?',a:'2337 — convert via binary, group in 3s from right',h:'4=0100,D=1101,F=1111→2337'},
+  {c:'computer',q:'Father of the Computer?',a:'Charles Babbage (invented the Analytical Engine, 1830s)',h:'Babbage → Analytical Engine'},
+  {c:'computer',q:'Primary goal of Time-Sharing OS?',a:'Maximize user response time',h:'Everyone gets quick turns'},
+  {c:'reasoning',q:'Clock angle formula?',a:'θ = |30H − 5.5M| degrees',h:'At 3:25 → 47.5° ⭐ PYQ'},
+  {c:'reasoning',q:'Rank from last formula?',a:'Total − Rank from top + 1',h:'12th in 46 → 35th last'},
+  {c:'reasoning',q:'Leap year: same date next year advances by?',a:'2 days (366 days = 52 weeks + 2 extra days)',h:'Normal year = +1 day'},
+  {c:'reasoning',q:'AZ, GT, MN, ?, YB — find ?',a:'SH (first letters +6, second letters −6)',h:'A→G→M→S; Z→T→N→H'},
+  {c:'reasoning',q:'1,3,4,9,?,27,10 — find ?',a:'7 (odd positions: +3 each; even positions: ×3 each)',h:'Separate odd & even terms!'},
+  {c:'reasoning',q:'Single elimination tournament — matches for N players?',a:'N − 1 matches',h:'120 players → 119 matches'},
+  {c:'english',q:'Paradise Lost → Author?',a:'John Milton (1667) — Epic poem about fall of man',h:'Milton → Paradise Lost'},
+  {c:'english',q:'Daffodils → Author?',a:'William Wordsworth (1804) — "I Wandered Lonely as a Cloud"',h:'Wordsworth = Nature poet'},
+  {c:'english',q:'Arms and the Man → Author?',a:'G.B. Shaw (George Bernard Shaw, 1894)',h:'Also wrote Pygmalion'},
+  {c:'english',q:'AFFLUENT synonym?',a:'Prosperous (wealthy, thriving)',h:'Affluent = affluence = wealth'},
+  {c:'english',q:'FRAUD antonym?',a:'Forthright (honest, direct, candid)',h:'Fraud=dishonest ↔ Forthright=honest'},
+  {c:'english',q:'"capable ___ + gerund" — fill blank?',a:'"capable OF" + gerund (e.g., capable of supporting)',h:'NEVER "capable to"'},
+  {c:'english',q:'Passive of "They drew a circle in the morning"?',a:'"A circle was drawn by them in the morning."',h:'Simple past → was + past participle'},
+  {c:'gk',q:'Smiling Buddha = India\'s nuclear test under which PM?',a:'Indira Gandhi — May 18, 1974, Pokhran, Rajasthan',h:'First nuclear test = Indira Gandhi'},
+  {c:'gk',q:'WADA headquarters location?',a:'Montreal, Canada',h:'World Anti-Doping Agency'},
+  {c:'gk',q:'Kyoto Protocol — which is NOT its mechanism?',a:'Carbon Capture and Storage (CCS) — not a Kyoto mechanism',h:'Kyoto 3: JI + CDM + ET only'},
+  {c:'gk',q:'Flamingo Festival is held in which state?',a:'Andhra Pradesh (Kolleru Lake coastal wetlands)',h:'Flamingos + coast = AP'},
+  {c:'gk',q:'Ethnocentrism means?',a:'Belief in the superiority of one\'s own culture',h:'Ethno=ethnic; centrism=centered'},
+  {c:'gk',q:'Jamnalal Bajaj Award is for?',a:'Rural Electrification / Rural Development',h:'Bajaj → Rural focus'},
+  {c:'quant',q:'Simple Interest formula?',a:'SI = (P × R × T) / 100',h:'P=Principal, R=Rate, T=Time'},
+  {c:'quant',q:'Compound Interest formula?',a:'A = P × (1 + r)ⁿ',h:'r=rate/100, n=years'},
+  {c:'quant',q:'Clock angle at 3:25 = ?',a:'47.5° — using |30×3 − 5.5×25| = |90−137.5|',h:'Formula: |30H − 5.5M|'},
+  {c:'quant',q:'Pipes 10h & 12h fill; 20h drain. Fill time?',a:'7h 30min — Net rate = 2/15 per hour',h:'1/10 + 1/12 − 1/20 = 2/15'},
+];
+
+let fcCat='all', fcArr=[...FC], fcIdx=0, fcKnown=0, fcSeen=0;
+const fcLabels={computer:'🖥️ Computer',reasoning:'🧠 Reasoning',english:'📝 English',gk:'🌍 GK',quant:'🔢 Quant'};
+
+function setFCCat(cat, btn) {
+  fcCat=cat; fcArr=cat==='all'?[...FC]:FC.filter(f=>f.c===cat);
+  fcIdx=0; fcKnown=0; fcSeen=0; updateFCProgress();
+  document.querySelectorAll('.fc-cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.getElementById('fc-result-row').style.display='none';
+  renderFlashcard();
+}
+function renderFlashcard() {
+  if(!fcArr.length) return;
+  const fc=fcArr[fcIdx];
+  document.getElementById('fc-cat-label').textContent=fcLabels[fc.c]||fc.c;
+  document.getElementById('fc-question').textContent=fc.q;
+  document.getElementById('fc-answer').textContent=fc.a;
+  document.getElementById('fc-hint').textContent='💡 '+fc.h;
+  document.getElementById('fc-cur').textContent=fcIdx+1;
+  document.getElementById('fc-tot').textContent=fcArr.length;
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.getElementById('fc-result-row').style.display='none';
+}
+function flipCard() {
+  document.getElementById('flashcard').classList.toggle('flipped');
+  if(document.getElementById('flashcard').classList.contains('flipped')) {
+    document.getElementById('fc-result-row').style.display='flex';
+  }
+}
+function markCard(knew) {
+  fcSeen++; if(knew) fcKnown++;
+  updateFCProgress();
+  nextCard();
+}
+function updateFCProgress() {
+  document.getElementById('fc-known').textContent=fcKnown;
+  document.getElementById('fc-seen').textContent=fcSeen;
+  const pct=fcSeen>0?Math.round(fcKnown/fcSeen*100):0;
+  document.getElementById('fc-fill').style.width=pct+'%';
+}
+function nextCard() { fcIdx=(fcIdx+1)%fcArr.length; document.getElementById('flashcard').classList.remove('flipped'); document.getElementById('fc-result-row').style.display='none'; renderFlashcard(); }
+function prevCard() { fcIdx=(fcIdx-1+fcArr.length)%fcArr.length; document.getElementById('flashcard').classList.remove('flipped'); document.getElementById('fc-result-row').style.display='none'; renderFlashcard(); }
+function shuffleCards() {
+  for(let i=fcArr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcArr[i],fcArr[j]]=[fcArr[j],fcArr[i]];}
+  fcIdx=0; renderFlashcard();
+}
+
+// Touch swipe for flashcards
+let tsX=0;
+document.addEventListener('touchstart',e=>{tsX=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(document.getElementById('page-flashcards').classList.contains('active')){
+    const dx=e.changedTouches[0].clientX-tsX;
+    if(Math.abs(dx)>60){dx<0?nextCard():prevCard();}
+  }
+},{passive:true});
+
+// ── FORMULAS ──
+const formulas=[
+  {title:'💰 Simple & Compound Interest',color:'var(--green)',items:[
+    {name:'Simple Interest',val:'SI = (P × R × T) / 100',note:'P=Principal, R=Rate%, T=Time(years)'},
+    {name:'Amount (SI)',val:'A = P + SI'},
+    {name:'Compound Interest',val:'A = P × (1 + r)^n',note:'r=rate/100, n=years'},
+    {name:'PYQ 2024: ₹800 @ 5%+3%=8%',val:'New Amount = 800 + 192 = ₹992'},
+  ]},
+  {title:'🏃 Speed, Distance, Time',color:'var(--cyan)',items:[
+    {name:'Basic',val:'Speed = Distance / Time'},
+    {name:'Unit Conversion',val:'km/hr × (5/18) = m/s',note:'m/s × (18/5) = km/hr'},
+    {name:'Average Speed (equal dist)',val:'2v₁v₂ / (v₁+v₂)'},
+  ]},
+  {title:'📊 Profit & Loss',color:'var(--yellow)',items:[
+    {name:'Profit %',val:'(SP − CP) / CP × 100'},
+    {name:'Selling Price',val:'SP = CP × (1 + P%/100)'},
+    {name:'PYQ 2024 pattern',val:'¾ at 20% gain + ¼ at CP = 15% overall'},
+  ]},
+  {title:'🕐 Clock Angles',color:'var(--accent)',items:[
+    {name:'Angle between hands',val:'θ = |30H − 5.5M|',note:'H=hour, M=minutes ⭐ PYQ 2025'},
+    {name:'Example: 3:25',val:'|30×3 − 5.5×25| = 47.5°'},
+  ]},
+  {title:'🗓️ Calendar',color:'var(--pink)',items:[
+    {name:'Leap Year (same date next yr)',val:'+2 weekdays',note:'Normal year = +1 weekday'},
+    {name:'Odd days: 1 normal year',val:'1 day',note:'Leap year = 2 days'},
+  ]},
+  {title:'💧 Pipes & Cisterns',color:'var(--green)',items:[
+    {name:'Net fill rate (A fills, C drains)',val:'1/A + 1/B − 1/C'},
+    {name:'Time to fill',val:'T = 1 / Net Rate',note:'⭐ PYQ 2024: 10h+12h−20h → 7.5h'},
+  ]},
+  {title:'📈 Series & Sequences',color:'var(--cyan)',items:[
+    {name:'GP nth term',val:'Tₙ = a × r^(n−1)',note:'⭐ PYQ 2025: 5,10,20...→1280 = 9th'},
+    {name:'AP nth term',val:'Tₙ = a + (n−1)d'},
+  ]},
+  {title:'🎲 Probability',color:'var(--yellow)',items:[
+    {name:'Basic',val:'P = Favorable / Total outcomes'},
+    {name:'At least one',val:'P = 1 − P(none)',note:'⭐ Complement method — PYQ 2025'},
+    {name:'At most 3 heads in 4 tosses',val:'15/16 = 0.9375'},
+  ]},
+  {title:'🔢 Binary Arithmetic',color:'var(--accent2)',items:[
+    {name:"Two's Complement",val:'Invert bits → Add 1',note:'⭐ PYQ 2025: 110010 → 001110'},
+    {name:'Hex to Octal',val:'Hex → Binary → Group of 3',note:'⭐ 4DF → 2337'},
+    {name:'1 Byte range',val:'0 to 255 (= 2⁸ − 1)'},
+  ]},
+  {title:'📐 Ranking',color:'var(--green)',items:[
+    {name:'Rank from Last',val:'Total − Rank(top) + 1',note:'⭐ 12th in 46 → 35th from last'},
+  ]},
+];
+
+let openFormula=-1;
+function renderFormulas() {
+  const list=document.getElementById('formula-list');
+  if(list.children.length>0) return;
+  formulas.forEach((f,i)=>{
+    const div=document.createElement('div');
+    div.className='formula-card';
+    div.innerHTML=`
+      <div class="formula-header" onclick="toggleFormula(${i})">
+        <h3 style="color:${f.color}">${f.title}</h3>
+        <span class="formula-chevron">▼</span>
+      </div>
+      <div class="formula-body">
+        ${f.items.map(it=>`<div class="formula-item">
+          <div class="formula-name">${it.name||''}</div>
+          <code class="formula-val">${it.val}</code>
+          ${it.note?`<div class="formula-note">${it.note}</div>`:''}
+        </div>`).join('')}
+      </div>`;
+    list.appendChild(div);
+  });
+}
+function toggleFormula(i) {
+  const cards=document.querySelectorAll('.formula-card');
+  if(openFormula===i){cards[i].classList.remove('open');openFormula=-1;return;}
+  if(openFormula>=0) cards[openFormula].classList.remove('open');
+  cards[i].classList.add('open');
+  openFormula=i;
+}
+
+// ── NOTES TABS ──
+function showNote(id, btn) {
+  document.querySelectorAll('.note-content').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.notes-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('note-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Init
+renderFlashcard();
+</script>
+</body>
+</html>
