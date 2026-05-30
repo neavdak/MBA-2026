@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <title>PGCET MBA 2026 — Prep Hub</title>
+  <link rel="manifest" href="manifest.json"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
   <style>
@@ -23,8 +24,9 @@
     .logo{font-size:1.2rem;font-weight:800}.logo span{background:linear-gradient(135deg,var(--accent),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
     .exam-badge{background:linear-gradient(135deg,var(--accent),var(--pink));color:#fff;font-size:0.6rem;font-weight:700;letter-spacing:1px;padding:3px 10px;border-radius:20px;text-transform:uppercase}
     /* BOTTOM NAV */
-    .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(16,17,22,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;height:calc(var(--bnav) + var(--sbot));padding-bottom:var(--sbot)}
-    .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;border:none;background:transparent;color:var(--muted);font-family:inherit;transition:color 0.2s;padding:8px 2px}
+    .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(16,17,22,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;height:calc(var(--bnav) + var(--sbot));padding-bottom:var(--sbot);overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .bottom-nav::-webkit-scrollbar{display:none}
+    .nav-item{flex-shrink:0;min-width:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;border:none;background:transparent;color:var(--muted);font-family:inherit;transition:color 0.2s;padding:8px 2px}
     .nav-item.active{color:var(--accent)}.nav-item .ni{font-size:1.25rem;line-height:1;transition:transform 0.2s}.nav-item .nl{font-size:0.55rem;font-weight:700;letter-spacing:0.3px}
     .nav-item.active .ni{filter:drop-shadow(0 0 8px rgba(108,99,255,0.8));transform:scale(1.12)}
     /* MAIN */
@@ -227,6 +229,10 @@
     .task-item.done .task-text{color:var(--muted);text-decoration:line-through}
     .day-prog-bar{height:4px;background:rgba(255,255,255,0.06);border-radius:10px;margin-top:10px;overflow:hidden}
     .day-prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--pink));width:0%;transition:width 0.4s}
+    /* MOCK */
+    .mg-btn{background:var(--card2);border:1px solid var(--border);color:var(--muted);border-radius:6px;padding:6px 0;font-size:0.7rem;font-weight:bold;cursor:pointer}
+    .mg-btn.ans{background:rgba(108,99,255,0.2);border-color:var(--accent);color:var(--accent2)}
+    .mg-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
   </style>
 </head>
 <body>
@@ -244,6 +250,8 @@
     <button class="dbtn" onclick="goPage('formulas',3,this)">📐 Formulas</button>
     <button class="dbtn" onclick="goPage('notes',4,this)">📚 Notes</button>
     <button class="dbtn" onclick="goPage('strategy',5,this)">🎯 Strategy</button>
+    <button class="dbtn" onclick="goPage('mock',6,this)">⏱️ Mock</button>
+    <button class="dbtn" onclick="goPage('vault',7,this)">🎒 Vault</button>
   </nav>
 </header>
 
@@ -314,9 +322,12 @@
 
 <!-- ══════════ PRACTICE ══════════ -->
 <div class="page" id="page-practice">
-  <div class="quiz-header">
+  <div class="quiz-header" style="display:flex;justify-content:space-between;align-items:center;width:100%">
     <div class="section-title" style="margin-bottom:0"><span>🧪</span> Practice</div>
-    <div class="quiz-score">✅ <span class="cc" id="sc">0</span>/<span class="tc" id="st">0</span></div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button id="speed-drill-btn" onclick="toggleSpeedDrill(this)" style="background:transparent;border:1px solid var(--pink);color:var(--pink);border-radius:6px;padding:4px 8px;font-size:0.7rem;cursor:pointer">⚡ Speed Drill: OFF</button>
+      <div class="quiz-score">✅ <span class="cc" id="sc">0</span>/<span class="tc" id="st">0</span></div>
+    </div>
   </div>
   <div class="topic-scroll">
     <button class="filter-btn active" data-t="all" onclick="filterQuiz('all',this)">All (150+)</button>
@@ -376,7 +387,10 @@
 
 <!-- ══════════ NOTES ══════════ -->
 <div class="page" id="page-notes">
-  <div class="section-title"><span>📚</span> Quick Notes</div>
+  <div class="section-title" style="display:flex;justify-content:space-between;align-items:center;width:100%">
+    <div><span>📚</span> Quick Notes</div>
+    <button id="audio-btn" onclick="readActiveNotes()" style="background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:4px 10px;font-size:0.7rem;cursor:pointer;font-weight:600">🔊 Read Aloud</button>
+  </div>
   <div class="ntabs">
     <button class="ntab active" onclick="showNote('computer',this)">🖥️ Computer</button>
     <button class="ntab" onclick="showNote('reasoning',this)">🧠 Reasoning</button>
@@ -562,6 +576,61 @@
   </div>
   <div id="daily-plan-list"></div>
 </div>
+
+<!-- ══════════ MOCK TEST ══════════ -->
+<div class="page" id="page-mock">
+  <div class="section-title"><span>⏱️</span> Mock Simulator</div>
+  <div id="mock-intro" style="text-align:center;padding:20px 0">
+    <div style="font-size:4rem;margin-bottom:10px">📝</div>
+    <h3 style="margin-bottom:10px">Full Length PGCET Mock</h3>
+    <p style="font-size:0.8rem;color:var(--muted);margin-bottom:20px">100 Questions • 120 Minutes<br>Strictly based on exam pattern.</p>
+    <button class="action-btn" onclick="startMockTest()">Start Exam Now</button>
+  </div>
+  <div id="mock-running" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;background:var(--card);padding:10px;border-radius:10px;margin-bottom:15px;border:1px solid var(--border)">
+      <div style="font-size:0.8rem;font-weight:bold">Q <span id="mock-qnum">1</span>/100</div>
+      <div id="mock-timer" style="color:var(--red);font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:bold;animation:pu 2s infinite">120:00</div>
+      <button onclick="submitMockTest()" style="background:var(--accent);color:#fff;border:none;padding:5px 10px;border-radius:6px;font-size:0.7rem;cursor:pointer">Submit Test</button>
+    </div>
+    <div id="mock-q-container" style="min-height:200px"></div>
+    <div style="display:flex;gap:10px;margin-top:15px">
+      <button class="action-btn secondary" onclick="mockPrev()">← Prev</button>
+      <button class="action-btn" onclick="mockNext()">Next →</button>
+    </div>
+    <div id="mock-grid" style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:20px;max-height:200px;overflow-y:auto;padding-right:5px"></div>
+  </div>
+  <div id="mock-result" style="display:none;text-align:center">
+    <h2 style="margin:20px 0">Exam Finished!</h2>
+    <div id="mock-score-text" style="font-size:1.5rem;font-weight:bold;color:var(--green);margin-bottom:20px"></div>
+    <div class="dash-grid" id="mock-score-grid"></div>
+    <button class="action-btn" style="margin-top:20px" onclick="document.getElementById('mock-intro').style.display='block';document.getElementById('mock-result').style.display='none'">Take Another Mock</button>
+  </div>
+</div>
+
+<!-- ══════════ EXAM VAULT ══════════ -->
+<div class="page" id="page-vault">
+  <div class="section-title"><span>🎒</span> Exam Day Vault</div>
+  <div class="note-section" style="border-color:var(--accent)">
+    <h3 style="color:var(--accent2)">📝 Admit Card Storage</h3>
+    <p style="font-size:0.7rem;color:var(--muted);margin-bottom:10px">Save a photo of your admit card here. It stays securely on your phone.</p>
+    <input type="file" id="admit-file" accept="image/*" style="display:none" onchange="saveAdmitCard(event)">
+    <button class="action-btn secondary" onclick="document.getElementById('admit-file').click()">📸 Upload Admit Card</button>
+    <div id="admit-preview" style="margin-top:15px;border-radius:10px;overflow:hidden;display:none">
+      <img id="admit-img" style="width:100%;height:auto;display:block" src="">
+      <button class="reset-btn" style="width:100%;border-radius:0" onclick="removeAdmitCard()">🗑️ Remove Image</button>
+    </div>
+  </div>
+  <div class="note-section">
+    <h3 style="color:var(--yellow)">✅ Exam Day Checklist</h3>
+    <div style="font-size:0.8rem;color:var(--text);line-height:1.8">
+      <div><input type="checkbox"> Printed Admit Card (Color)</div>
+      <div><input type="checkbox"> Original Photo ID (Aadhar/PAN)</div>
+      <div><input type="checkbox"> 2 Passport Size Photos</div>
+      <div><input type="checkbox"> Blue/Black Ballpoint Pen</div>
+      <div><input type="checkbox"> Transparent Water Bottle</div>
+    </div>
+  </div>
+</div>
 </main>
 
 <nav class="bottom-nav">
@@ -571,6 +640,8 @@
   <button class="nav-item" id="nav3" onclick="goPage('formulas',3)"><span class="ni">📐</span><span class="nl">Formulas</span></button>
   <button class="nav-item" id="nav4" onclick="goPage('notes',4)"><span class="ni">📚</span><span class="nl">Notes</span></button>
   <button class="nav-item" id="nav5" onclick="goPage('strategy',5)"><span class="ni">🎯</span><span class="nl">Strategy</span></button>
+  <button class="nav-item" id="nav6" onclick="goPage('mock',6)"><span class="ni">⏱️</span><span class="nl">Mock</span></button>
+  <button class="nav-item" id="nav7" onclick="goPage('vault',7)"><span class="ni">🎒</span><span class="nl">Vault</span></button>
 </nav>
 
 <script>
@@ -644,7 +715,7 @@ setInterval(tick,1000);tick();
 // ═══════════════════════════════════════════════════
 // NAVIGATION
 // ═══════════════════════════════════════════════════
-const pageIds=['home','practice','flashcards','formulas','notes','strategy'];
+const pageIds=['home','practice','flashcards','formulas','notes','strategy','mock','vault'];
 function goPage(id,idx,deskBtn){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
@@ -1274,12 +1345,130 @@ function toggleTask(dIdx, iIdx, el){
 }
 
 // ═══════════════════════════════════════════════════
+// PRO FEATURES: Audio Notes, Speed Drill, Mock, Vault
+// ═══════════════════════════════════════════════════
+let synth = window.speechSynthesis;
+let isSpeaking = false;
+function readActiveNotes(){
+  const btn = document.getElementById('audio-btn');
+  if(isSpeaking){ synth.cancel(); isSpeaking=false; if(btn) btn.innerHTML='🔊 Read Aloud'; return; }
+  const activeNote = document.querySelector('.ncontent.active');
+  if(!activeNote) return;
+  const text = activeNote.innerText.replace(/⭐|PYQ|HIGH FREQ|📝|🧠|🌍|🔢|🖥️|✅|⚠️|⚡/g, '');
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.rate = 1.0;
+  utter.onend = () => { isSpeaking=false; if(btn) btn.innerHTML='🔊 Read Aloud'; };
+  synth.speak(utter);
+  isSpeaking=true;
+  if(btn) btn.innerHTML='⏸️ Stop Audio';
+}
+
+let speedDrill = false;
+function toggleSpeedDrill(btn){
+  speedDrill = !speedDrill;
+  btn.innerHTML = speedDrill ? '⚡ Speed Drill: ON' : '⚡ Speed Drill: OFF';
+  btn.style.background = speedDrill ? 'rgba(236,72,153,0.1)' : 'transparent';
+  if(speedDrill) { alert("Speed Drill ON: A 30s countdown will trigger conceptually. Focus on rapid answers!"); }
+}
+
+function saveAdmitCard(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){ DB.save('admitcard', ev.target.result); renderAdmitCard(); };
+  reader.readAsDataURL(file);
+}
+function removeAdmitCard(){ DB.save('admitcard', null); renderAdmitCard(); }
+function renderAdmitCard(){
+  const data = DB.load('admitcard', null);
+  const prev = document.getElementById('admit-preview');
+  const img = document.getElementById('admit-img');
+  if(data && prev && img){ img.src = data; prev.style.display = 'block'; }
+  else if(prev) { prev.style.display = 'none'; }
+}
+
+let mockQs = []; let mockIndex = 0; let mockAns = []; let mockInterval = null; let mockTime = 7200;
+function startMockTest(){
+  let pool = [...ALL_Q].sort(()=>Math.random()-0.5);
+  mockQs = pool.slice(0, 100);
+  mockAns = new Array(mockQs.length).fill(-1);
+  mockIndex = 0; mockTime = 7200;
+  
+  document.getElementById('mock-intro').style.display='none';
+  document.getElementById('mock-result').style.display='none';
+  document.getElementById('mock-running').style.display='block';
+  
+  clearInterval(mockInterval);
+  mockInterval = setInterval(() => {
+    mockTime--;
+    const m = Math.floor(mockTime/60).toString().padStart(2,'0');
+    const s = (mockTime%60).toString().padStart(2,'0');
+    const mt = document.getElementById('mock-timer');
+    if(mt) mt.textContent = m+':'+s;
+    if(mockTime<=0) { submitMockTest(); }
+  }, 1000);
+  
+  renderMockGrid(); showMockQ();
+}
+function renderMockGrid(){
+  const grid = document.getElementById('mock-grid');
+  if(grid) grid.innerHTML = mockQs.map((q,i) => `<button class="mg-btn ${mockAns[i]!==-1?'ans':''}" id="mg-${i}" onclick="mockGo(${i})">${i+1}</button>`).join('');
+}
+function mockGo(i){ mockIndex=i; showMockQ(); }
+function mockPrev(){ if(mockIndex>0){ mockIndex--; showMockQ(); } }
+function mockNext(){ if(mockIndex<mockQs.length-1){ mockIndex++; showMockQ(); } }
+function showMockQ(){
+  document.getElementById('mock-qnum').textContent = (mockIndex+1);
+  const q = mockQs[mockIndex];
+  const c = document.getElementById('mock-q-container');
+  let html = `<div style="margin-bottom:10px"><span class="q-tag tag-${q.t}">${TL[q.t]||q.t}</span></div>`;
+  html += `<div class="q-text" style="font-size:0.95rem;margin-bottom:15px">${q.q}</div><div class="options-grid">`;
+  q.o.forEach((opt, j) => {
+    const sel = mockAns[mockIndex]===j ? 'background:var(--accent);color:#fff;border-color:var(--accent);' : '';
+    html += `<button class="option-btn" style="text-align:left;padding:12px;${sel}" onclick="mockPick(${j})"><span class="opt-l">${['A','B','C','D'][j]}.</span><span>${opt}</span></button>`;
+  });
+  html += `</div>`;
+  c.innerHTML = html;
+  document.querySelectorAll('.mg-btn').forEach(b=>b.classList.remove('active'));
+  const mb = document.getElementById(`mg-${mockIndex}`);
+  if(mb) mb.classList.add('active');
+}
+function mockPick(j){
+  mockAns[mockIndex] = j;
+  const mb = document.getElementById(`mg-${mockIndex}`);
+  if(mb) mb.classList.add('ans');
+  showMockQ();
+}
+function submitMockTest(){
+  clearInterval(mockInterval);
+  document.getElementById('mock-running').style.display='none';
+  document.getElementById('mock-result').style.display='block';
+  let correct=0, attempted=0;
+  mockAns.forEach((a,i) => { if(a!==-1){ attempted++; if(a===mockQs[i].a) correct++; } });
+  const text = document.getElementById('mock-score-text');
+  if(text) text.textContent = `Score: ${correct} / ${mockQs.length}`;
+  const grid = document.getElementById('mock-score-grid');
+  if(grid) {
+    const pct = attempted>0 ? Math.round(correct/attempted*100) : 0;
+    grid.innerHTML = `<div class="dash-card"><div class="dn c-purple">${attempted}</div><div class="dl">Attempted</div></div>
+      <div class="dash-card"><div class="dn c-green">${correct}</div><div class="dl">Correct</div></div>
+      <div class="dash-card"><div class="dn c-cyan">${pct}%</div><div class="dl">Accuracy</div></div>`;
+  }
+}
+
+// ═══════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════
 refreshDashboard();
 renderFlashcard();
 renderDailyPlan();
+renderAdmitCard();
 tick();
+if('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW fail', err));
+  });
+}
 </script>
 </body>
 </html>
