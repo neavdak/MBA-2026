@@ -255,6 +255,14 @@
   </nav>
 </header>
 
+<!-- ══════════ SEARCH BAR ══════════ -->
+<div style="padding:10px 16px;background:var(--bg2);border-bottom:1px solid var(--border)">
+  <div style="position:relative">
+    <input type="text" id="global-search" oninput="handleSearch()" placeholder="🔍 Search questions, topics..." style="width:100%;background:var(--card);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;font-family:inherit;font-size:0.8rem;outline:none">
+    <div id="search-results" style="display:none;position:absolute;top:100%;left:0;width:100%;background:var(--card);border:1px solid var(--border);border-top:none;border-radius:0 0 8px 8px;max-height:300px;overflow-y:auto;z-index:1000;box-shadow:0 10px 30px rgba(0,0,0,0.5)"></div>
+  </div>
+</div>
+
 <main>
 <!-- ══════════ HOME ══════════ -->
 <div class="page active" id="page-home">
@@ -292,8 +300,6 @@
   </div>
 
   <div class="weak-card" id="weak-card" style="display:none">
-    <h3>⚠️ Weak Areas — Needs Revision</h3>
-    <div id="weak-list"></div>
     <button class="action-btn" style="margin-top:10px;font-size:0.8rem;padding:10px" onclick="goPage('practice',1);filterQuiz('weak',document.querySelector('[data-t=weak]'))">Practice Weak Questions →</button>
   </div>
 
@@ -315,8 +321,12 @@
     <div class="quick-card" onclick="goPage('strategy',5)"><div class="qi">🎯</div><div class="qt">Strategy</div><div class="qd">Score 70+ plan</div></div>
   </div>
 
-  <div style="text-align:right;margin-top:14px">
-    <button class="reset-btn" onclick="confirmReset()">🗑️ Reset Progress</button>
+  <div style="display:flex;justify-content:space-between;margin-top:14px">
+    <div style="display:flex;gap:5px">
+      <button class="reset-btn" style="background:rgba(34,197,94,0.1);color:var(--green);border-color:rgba(34,197,94,0.3)" onclick="exportData()">💾 Backup</button>
+      <button class="reset-btn" style="background:rgba(34,211,238,0.1);color:var(--cyan);border-color:rgba(34,211,238,0.3)" onclick="importData()">📥 Sync</button>
+    </div>
+    <button class="reset-btn" onclick="confirmReset()">🗑️ Reset</button>
   </div>
 </div>
 
@@ -571,7 +581,10 @@
   <div class="str-card"><span style="font-size:1.5rem">⏱️</span><div><h3>72 seconds per question</h3><p>120 min ÷ 100 Qs. Stuck for 90 sec? Mark best guess, move on!</p></div></div>
   <div class="str-card"><span style="font-size:1.5rem">🎯</span><div><h3>Eliminate to Score</h3><p>Remove 2 clearly wrong options → 50% chance. Always guess!</p></div></div>
   <div class="section-title" style="margin-top:4px;display:flex;justify-content:space-between;width:100%">
-    <div style="display:flex;align-items:center;gap:8px"><span>📅</span> Daily Study Tasks</div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span>📅</span> Daily Tasks
+      <button onclick="startZenMode()" style="background:rgba(255,255,255,0.05);border:1px solid var(--accent);color:var(--accent);border-radius:4px;padding:2px 6px;font-size:0.6rem;cursor:pointer;margin-left:5px">🍅 Zen Focus</button>
+    </div>
     <span style="font-size:0.7rem;color:var(--muted);font-weight:normal" id="overall-plan-prog">0% Done</span>
   </div>
   <div id="daily-plan-list"></div>
@@ -629,6 +642,36 @@
       <div><input type="checkbox"> Blue/Black Ballpoint Pen</div>
       <div><input type="checkbox"> Transparent Water Bottle</div>
     </div>
+  </div>
+</div>
+
+<!-- ══════════ OVERLAYS ══════════ -->
+<div id="zen-overlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:var(--bg);z-index:9999;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+  <div style="font-size:5rem;margin-bottom:20px">🍅</div>
+  <h2 style="color:var(--text);margin-bottom:10px">Deep Focus Mode</h2>
+  <div id="zen-timer" style="font-family:'JetBrains Mono',monospace;font-size:4rem;font-weight:bold;color:var(--accent);margin-bottom:30px">25:00</div>
+  <p style="color:var(--muted);max-width:80%;margin-bottom:40px">Minimize distractions. Stay on this screen or read offline.</p>
+  <button class="reset-btn" onclick="stopZenMode()">End Focus Session</button>
+</div>
+
+<div id="boss-overlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(10,11,15,0.95);z-index:9000;flex-direction:column;align-items:center;justify-content:center;padding:20px">
+  <div style="background:var(--card2);border:1px solid var(--red);border-radius:14px;padding:20px;width:100%;max-width:400px;text-align:center;position:relative">
+    <div style="font-size:3rem;margin-bottom:10px">👹</div>
+    <h2 style="color:var(--red);margin-bottom:5px">Boss Battle</h2>
+    <p style="font-size:0.8rem;color:var(--muted);margin-bottom:20px">Score 8/10 on your weak topics!</p>
+    <div id="boss-running" style="display:none">
+      <div style="font-size:0.8rem;font-weight:bold;margin-bottom:10px">Q <span id="boss-qnum">1</span>/10</div>
+      <div id="boss-q-text" style="font-size:0.9rem;margin-bottom:15px;text-align:left"></div>
+      <div id="boss-opts" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+    <div id="boss-intro">
+      <button class="action-btn" style="background:var(--red);width:100%;border-color:var(--red)" onclick="initBossBattle()">Start Fight</button>
+    </div>
+    <div id="boss-result" style="display:none">
+      <h3 id="boss-res-title"></h3>
+      <p id="boss-res-desc" style="font-size:0.8rem;color:var(--muted);margin:10px 0"></p>
+    </div>
+    <button class="reset-btn" style="width:100%;margin-top:10px;background:transparent;border:none" onclick="document.getElementById('boss-overlay').style.display='none';clearInterval(bossInterval)">Close / Flee</button>
   </div>
 </div>
 </main>
@@ -1453,6 +1496,117 @@ function submitMockTest(){
     grid.innerHTML = `<div class="dash-card"><div class="dn c-purple">${attempted}</div><div class="dl">Attempted</div></div>
       <div class="dash-card"><div class="dn c-green">${correct}</div><div class="dl">Correct</div></div>
       <div class="dash-card"><div class="dn c-cyan">${pct}%</div><div class="dl">Accuracy</div></div>`;
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// MASTERY FEATURES
+// ═══════════════════════════════════════════════════
+function handleSearch(){
+  const v = document.getElementById('global-search').value.toLowerCase();
+  const res = document.getElementById('search-results');
+  if(v.length<2) { res.style.display='none'; return; }
+  let html=''; let c=0;
+  ALL_Q.forEach(q=>{
+    if(c<10 && (q.q.toLowerCase().includes(v) || (q.tip&&q.tip.toLowerCase().includes(v)))){
+      html+=`<div style="padding:10px;border-bottom:1px solid var(--border);font-size:0.75rem;cursor:pointer" onclick="document.getElementById('global-search').value='';this.parentElement.style.display='none';goPage('practice',1);alert('Search Result Question:\\n\\n'+decodeURIComponent('${encodeURIComponent(q.q)}'))">🧪 ${q.q.substring(0,60)}...</div>`;
+      c++;
+    }
+  });
+  if(html){ res.innerHTML=html; res.style.display='block'; }
+  else { res.innerHTML=`<div style="padding:10px;font-size:0.75rem;color:var(--muted)">No results found.</div>`; res.style.display='block'; }
+}
+
+let zenTimer=null; let zenTime=1500;
+function startZenMode(){
+  document.getElementById('zen-overlay').style.display='flex';
+  zenTime=1500; updateZenUI();
+  clearInterval(zenTimer);
+  zenTimer=setInterval(()=>{
+    zenTime--; updateZenUI();
+    if(zenTime<=0){ stopZenMode(); alert('Zen Session Complete! Great focus.'); }
+  }, 1000);
+}
+function updateZenUI(){
+  const m=Math.floor(zenTime/60).toString().padStart(2,'0');
+  const s=(zenTime%60).toString().padStart(2,'0');
+  const t = document.getElementById('zen-timer');
+  if(t) t.textContent=m+':'+s;
+}
+function stopZenMode(){
+  clearInterval(zenTimer);
+  document.getElementById('zen-overlay').style.display='none';
+}
+
+let bossQs=[]; let bossIdx=0; let bossScore=0; let bossInterval=null;
+function startBossBattle(){
+  if(weakQs.length===0){ alert("You have no weak areas to fight! Miss some questions first."); return; }
+  bossQs=[]; bossIdx=0; bossScore=0;
+  let pool = weakQs.map(w=>ALL_Q.find(q=>q.id===w[0])).filter(Boolean);
+  let extra = [...ALL_Q].sort(()=>Math.random()-0.5);
+  while(pool.length<10 && extra.length>0){ pool.push(extra.pop()); }
+  bossQs = pool.slice(0,10);
+  document.getElementById('boss-intro').style.display='block';
+  document.getElementById('boss-running').style.display='none';
+  document.getElementById('boss-result').style.display='none';
+  document.getElementById('boss-overlay').style.display='flex';
+}
+function initBossBattle(){
+  document.getElementById('boss-intro').style.display='none';
+  document.getElementById('boss-running').style.display='block';
+  bossIdx=0; bossScore=0; showBossQ();
+}
+function showBossQ(){
+  if(bossIdx>=bossQs.length){ endBossBattle(); return; }
+  document.getElementById('boss-qnum').textContent=bossIdx+1;
+  const q=bossQs[bossIdx];
+  document.getElementById('boss-q-text').innerHTML=q.q;
+  let oHtml='';
+  q.o.forEach((opt,j)=>{
+    oHtml+=`<button class="option-btn" style="text-align:left;padding:10px" onclick="bossAns(${j},${q.a})">${['A','B','C','D'][j]}. ${opt}</button>`;
+  });
+  document.getElementById('boss-opts').innerHTML=oHtml;
+}
+function bossAns(sel,ans){
+  if(sel===ans) bossScore++;
+  bossIdx++; showBossQ();
+}
+function endBossBattle(){
+  document.getElementById('boss-running').style.display='none';
+  document.getElementById('boss-result').style.display='block';
+  const t = document.getElementById('boss-res-title');
+  const d = document.getElementById('boss-res-desc');
+  if(bossScore>=8){
+    t.innerHTML = '🏆 Boss Defeated!';
+    t.style.color = 'var(--green)';
+    d.innerHTML = `Amazing! You scored ${bossScore}/10. Weak areas cleared!`;
+    const qd = DB.getQData();
+    bossQs.forEach(q=>{ if(qd[q.id]) { qd[q.id].correct = qd[q.id].attempts; } });
+    DB.saveQData(qd); refreshDashboard();
+  } else {
+    t.innerHTML = '💀 You Died...';
+    t.style.color = 'var(--red)';
+    d.innerHTML = `You scored ${bossScore}/10. You need 8 to win. Study more and try again!`;
+  }
+}
+
+function exportData(){
+  const data = JSON.stringify(localStorage);
+  navigator.clipboard.writeText(data).then(()=>{ alert('Progress copied to clipboard! Save it somewhere safe.'); })
+  .catch(()=>{ prompt('Copy this code manually:', data); });
+}
+function importData(){
+  const code = prompt('Paste your backup code here:');
+  if(code){
+    try{
+      const data = JSON.parse(code);
+      if(data && typeof data === 'object'){
+        localStorage.clear();
+        for(let k in data) localStorage.setItem(k, data[k]);
+        alert('Progress restored successfully! App will reload.');
+        location.reload();
+      }
+    } catch(e){ alert('Invalid backup code.'); }
   }
 }
 
