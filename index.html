@@ -689,6 +689,7 @@
 
 <!-- Load External Question Bank -->
 <script src="questions.js"></script>
+<script src="flashcards.js"></script>
 
 <script>
 // ═══════════════════════════════════════════════════
@@ -939,57 +940,6 @@ function confirmReset(){
   }
 }
 
-// ═══════════════════════════════════════════════════
-// FLASHCARDS
-// ═══════════════════════════════════════════════════
-const FC=[
-  {c:'computer',q:'What does EPROM stand for and how is it erased?',a:'Erasable Programmable ROM — erased by Ultraviolet (UV) light',h:'UV = EPROM ⭐ PYQ'},
-  {c:'computer',q:'MICR technology is used for?',a:'Bank Cheques (Magnetic Ink Character Recognition)',h:'Magnetic Ink → Bank'},
-  {c:'computer',q:'Software pipeline sequence?',a:'Source Code → Compiler → Object Code → Linker → Executable',h:'SCOLE ⭐ PYQ 2025'},
-  {c:'computer',q:'Batch Processing OS does what?',a:'Allows only ONE program to run at a time',h:'One at a time = Batch'},
-  {c:'computer',q:'Embedded OS is stored in?',a:'ROM — self-contained within devices (microwave, car)',h:'ROM + specific device'},
-  {c:'computer',q:'1 Byte encodes 0 to?',a:'0 to 255 (2⁸ = 256 values)',h:'NOT 256 — range is 0 to 255!'},
-  {c:'computer',q:'4 bits = ?',a:'Nibble (half a byte)',h:'Nib = half'},
-  {c:'computer',q:'ASCII value of "A"?',a:'65 (uppercase A=65, lowercase a=97, digit 0=48)',h:'A=65, a=97, 0=48'},
-  {c:'computer',q:'Hex 4DF in Octal?',a:'2337 — Hex→Binary→Group 3 bits from right',h:'4=0100,D=1101,F=1111→2337'},
-  {c:'computer',q:'Father of the Computer?',a:'Charles Babbage (Analytical Engine, 1830s)',h:'Babbage = Analytical Engine = Father of Computer'},
-  {c:'computer',q:'Primary goal of Time-Sharing OS?',a:'Maximize user response time',h:'Everyone gets quick turns = respond fast'},
-  {c:'computer',q:'DNS full form and function?',a:'Domain Name System — converts domain names to IP addresses',h:'DNS = phonebook of the internet'},
-  {c:'computer',q:'CPU components?',a:'ALU (arithmetic/logic) + CU (control unit) + Registers',h:'CPU = ALU + CU + Registers'},
-  {c:'computer',q:'Difference: Compiler vs Interpreter?',a:'Compiler = translates entire program at once. Interpreter = line by line.',h:'Compiler = faster execution. Interpreter = easier to debug.'},
-  {c:'reasoning',q:'Clock angle formula?',a:'θ = |30H − 5.5M| degrees',h:'At 3:25 → 47.5° ⭐ PYQ'},
-  {c:'reasoning',q:'Rank from last formula?',a:'Total − Rank from top + 1',h:'12th in 46 → 35th last'},
-  {c:'reasoning',q:'Leap year: same date next year advances by?',a:'2 days (366 days = 52 weeks + 2 extra)',h:'Normal year = +1 day'},
-  {c:'reasoning',q:'AZ, GT, MN, ?, YB — find ?',a:'SH (first letters +6, second letters −6)',h:'A→G→M→S→Y; Z→T→N→H→B'},
-  {c:'reasoning',q:'1,3,4,9,?,27,10 — find ?',a:'7 (odd positions: +3; even positions: ×3)',h:'Separate odd & even terms!'},
-  {c:'reasoning',q:'Single elimination tournament — matches for N players?',a:'N − 1 matches',h:'120 players → 119 matches'},
-  {c:'reasoning',q:'Total students formula (rank from both ends)?',a:'Total = Rank(left) + Rank(right) − 1',h:'7th from left + 13th from right = 19 total'},
-  {c:'reasoning',q:'Pythagoras: 3km South + 4km East = distance from start?',a:'5km (3² + 4² = 5²)',h:'Classic 3-4-5 right triangle!'},
-  {c:'english',q:'Paradise Lost → Author?',a:'John Milton (1667)',h:'Epic poem, fall of man'},
-  {c:'english',q:'Daffodils → Author?',a:'William Wordsworth (1804)',h:'Romantic nature poet'},
-  {c:'english',q:'Arms and the Man → Author?',a:'G.B. Shaw (1894)',h:'Also wrote Pygmalion'},
-  {c:'english',q:'Animal Farm + 1984 → Author?',a:'George Orwell',h:'Both political dystopias'},
-  {c:'english',q:'AFFLUENT synonym?',a:'Prosperous (wealthy)',h:'Affluent = affluence = wealth'},
-  {c:'english',q:'FRAUD antonym?',a:'Forthright (honest, direct)',h:'Fraud=dishonest ↔ Forthright=honest'},
-  {c:'english',q:'"capable ___ + gerund"?',a:'"capable OF" + gerund (e.g., capable of supporting)',h:'NEVER "capable to"'},
-  {c:'english',q:'Passive of "They drew a circle"?',a:'"A circle was drawn by them."',h:'Simple past → was + past participle'},
-  {c:'english',q:'VERBOSE antonym?',a:'Concise (brief, to the point)',h:'Verbose = wordy ↔ Concise = brief'},
-  {c:'english',q:'One who walks in sleep?',a:'Somnambulist',h:'Somno=sleep, Ambul=walk'},
-  {c:'gk',q:'Smiling Buddha (India\'s nuclear test) — which PM?',a:'Indira Gandhi — May 18, 1974, Pokhran',h:'First nuclear test'},
-  {c:'gk',q:'Pokhran-II (1998) — which PM?',a:'Atal Bihari Vajpayee',h:'Operation Shakti, 1998'},
-  {c:'gk',q:'WADA headquarters?',a:'Montreal, Canada',h:'World Anti-Doping Agency'},
-  {c:'gk',q:'Kyoto Protocol — which is NOT its mechanism?',a:'Carbon Capture & Storage (CCS)',h:'Kyoto 3: JI + CDM + ET only'},
-  {c:'gk',q:'Flamingo Festival — which state?',a:'Andhra Pradesh (Kolleru Lake)',h:'Flamingos + coast = AP'},
-  {c:'gk',q:'Ethnocentrism means?',a:'Belief in superiority of one\'s own culture',h:'Ethno=ethnic; centrism=centered on self'},
-  {c:'gk',q:'Bharat Ratna is?',a:'Highest civilian honour in India',h:'Param Vir Chakra = highest military'},
-  {c:'gk',q:'Jana Gana Mana — written by?',a:'Rabindranath Tagore',h:'Vande Mataram = Bankim Chandra Chatterjee'},
-  {c:'quant',q:'Simple Interest formula?',a:'SI = (P × R × T) / 100',h:'P=Principal, R=Rate%, T=Time(years)'},
-  {c:'quant',q:'Compound Interest formula?',a:'A = P × (1 + r)ⁿ',h:'r=rate/100, n=years'},
-  {c:'quant',q:'Clock angle at 3:25?',a:'47.5° using |30×3 − 5.5×25|',h:'Formula: |30H − 5.5M|'},
-  {c:'quant',q:'Pipes 10h & 12h fill; 20h drain. Fill time?',a:'7h 30min — Net rate = 2/15',h:'1/10 + 1/12 − 1/20 = 2/15'},
-  {c:'quant',q:'Sum of first n natural numbers?',a:'n(n+1)/2',h:'First 20 = 20×21/2 = 210'},
-  {c:'quant',q:'Speed conversion: 60 km/hr in m/s?',a:'60 × 5/18 = 100/6 ≈ 16.67 m/s',h:'km/hr × 5/18 = m/s'},
-];
 
 let fcCat='all',fcArr=[...FC],fcIdx=0,fcKnown=0,fcSeen=0;
 const FCL={computer:'🖥️ Computer',reasoning:'🧠 Reasoning',english:'📝 English',gk:'🌍 GK',quant:'🔢 Quant'};
