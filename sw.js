@@ -2,6 +2,7 @@ const CACHE_NAME = 'pgcet-mba-prep-v1';
 const ASSETS = [
   './',
   './index.html',
+  './questions.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
